@@ -275,6 +275,7 @@
     transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
   }
   .btn:hover { background: var(--accent); color: var(--accent-foreground); }
+  .btn[hidden] { display: none; }
   .btn:active { background: var(--muted); }
   .btn:disabled { background: rgba(255,255,255,.12); color: rgba(255,255,255,.52); border-color: transparent; cursor: not-allowed; }
   html[data-theme="light"] .btn:disabled { background: rgba(60,60,67,.10); color: rgba(28,28,30,.46); }
@@ -659,30 +660,37 @@
      that tints to muted on hover and to muted-tinted when selected — the tick
      box, not the row, is what says "this one is chosen". */
   .skills-card { overflow: hidden; }
-  .skills-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 20px 20px 0; }
-  .skills-top h2 { font-size: 14px; font-weight: 600; }
-  .skills-top .sub { color: var(--muted-foreground); font-size: 12px; margin-top: 2px; }
+  .skills-top {
+    display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
+    padding: 16px 20px;
+  }
+  .skills-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .skills-top h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+  .skills-top .sub { color: var(--muted-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .v-sep { width: 1px; height: 14px; background: var(--border-strong); flex: none; }
   .skills-top-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .skill-cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px 0; }
+  .skills-filters { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .skill-cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; }
   .cat-chip {
-    display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+    display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px;
     border-radius: var(--radius-pill); cursor: pointer;
     border: 1px solid var(--border); background: transparent; color: var(--muted-foreground);
-    font: inherit; font-size: 13px; font-weight: 500;
-    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+    font: inherit; font-size: 12px; font-weight: 500;
+    transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
   }
   .cat-chip:hover { background: var(--accent); color: var(--accent-foreground); }
-  /* The active category is the one filled control in the filter row: neutral
-     pills everywhere else, so the eye finds the filter that is on. */
   .cat-chip[aria-pressed="true"] { border-color: var(--primary-fill); background: var(--primary-fill); color: var(--primary-foreground); }
   .cat-chip:focus-visible { box-shadow: 0 0 0 3px var(--ring); border-color: var(--primary); }
-  .cat-chip .n { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+  .cat-chip .n { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
   .cat-chip[aria-pressed="true"] .n { color: rgba(255, 255, 255, .94); }
   .skills-tools {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    padding: 12px 20px; border-bottom: 1px solid var(--border);
+    padding: 10px 20px; background: var(--muted);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
   }
-  .skills-tools .field { flex: 0 1 320px; }
+  .skills-tools .field { flex: 0 1 300px; height: 30px; background: var(--card); }
+  .skills-tools .field input { font-size: 13px; }
+  .skills-tools .toggle-chip { height: 30px; border-radius: 6px; font-size: 12px; background: var(--card); padding: 0 10px; }
   .skills-tools .count { color: var(--muted-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }
 
   /* The first column is the tick box that makes multi-select possible: one
@@ -1082,13 +1090,13 @@
 
   /* =================================================== macOS segmented / cards */
   .seg {
-    display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 2px;
-    border-radius: 8px; background: var(--muted); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 2px;
+    border-radius: 6px; background: var(--card); border: 1px solid var(--border);
   }
   .seg-btn {
-    display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px;
-    border: 0; border-radius: 6px; background: transparent; color: var(--muted-foreground);
-    font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px;
+    border: 0; border-radius: 4px; background: transparent; color: var(--muted-foreground);
+    font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
     transition: background-color 200ms ease-out, color 200ms ease-out;
   }
   .seg-btn:hover { color: var(--foreground); }
@@ -1098,13 +1106,9 @@
   }
   .seg-btn svg.li { width: 13px; height: 13px; }
 
-  .src-bar {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    padding: 12px 20px 0;
-  }
-  .src-bar-label { font-size: 11px; font-weight: 500; color: var(--muted-foreground); letter-spacing: .02em; text-transform: uppercase; }
+  .src-inline { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .src-pill {
-    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+    display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
     border-radius: var(--radius-pill); border: 1px solid var(--border);
     background: transparent; color: var(--muted-foreground);
     font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
@@ -1112,20 +1116,20 @@
   }
   .src-pill:hover { background: var(--accent); color: var(--foreground); }
   .src-pill[aria-pressed="true"] { background: var(--selected); border-color: var(--primary); color: var(--foreground); }
-  .src-pill .n { font-family: var(--font-mono); font-size: 11px; opacity: .75; }
+  .src-pill .n { font-family: var(--font-mono); font-size: 11px; opacity: .85; }
   .src-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
   .src-pill.missing .dot { background: var(--destructive); }
 
   .skill-subcats {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    padding: 8px 20px 0;
+    padding: 0;
   }
   .skill-subcats[hidden] { display: none; }
   .subcat-chip {
-    display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px;
+    display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px;
     border-radius: 6px; border: 1px solid var(--border);
     background: var(--muted); color: var(--muted-foreground);
-    font: inherit; font-size: 11px; font-weight: 500; cursor: pointer;
+    font: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer;
     transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
   }
   .subcat-chip:hover { background: var(--accent); color: var(--foreground); }
@@ -1290,8 +1294,10 @@
     .topbar-title { white-space: nowrap; }
     .topbar-actions { width: 100%; justify-content: flex-start; }
     .toasts { right: 16px; bottom: 16px; }
-    .skills-top { padding: 16px 16px 0; }
-    .skill-cats, .skills-tools, .skills-selbar { padding-left: 16px; padding-right: 16px; }
+    .skills-top { padding: 14px 16px; }
+    .skills-filters { padding: 10px 16px; }
+    .skills-tools, .skills-selbar { padding-left: 16px; padding-right: 16px; }
+    .v-sep { display: none; }
     .skills-thead, .skill-row, .sk-row { padding-left: 16px; padding-right: 16px; }
     .skill-group-head { padding-left: 16px; padding-right: 16px; }
     .skill-detail { padding-left: 16px; padding-right: 16px; }
@@ -1363,7 +1369,6 @@
       </div>
       <div class="topbar-center">
         <h1 class="topbar-title" id="view-title">同步状况</h1>
-        <p class="topbar-sub" id="view-sub">config.json 的源目录、每个同步目标的实时状态</p>
       </div>
       <div class="topbar-actions">
         <span class="pill" id="pill-run" hidden><span class="dot"></span><span id="pill-run-text"></span></span>
@@ -1409,16 +1414,15 @@
         <div class="section-head"><h2>总览</h2><span class="hint" id="overview-hint"></span></div>
         <section class="stats" id="stats"></section>
 
-        <div class="section-head"><h2>同步目标</h2><span class="hint">点击任意卡片查看明细（缺失 / 残留 / 过期 / 工具自有 / 冲突）</span></div>
+        <div class="section-head"><h2>同步目标</h2></div>
         <section class="targets" id="targets"></section>
 
-        <div class="section-head"><h2>数据库与日志</h2><span class="hint">check-db-sync.py 只报告，不修改 CC Switch 数据库</span></div>
+        <div class="section-head"><h2>数据库与日志</h2></div>
         <section class="panels">
           <div class="card panel">
             <div class="panel-head">
               <span class="panel-ic" id="panel-ic-db"></span>
               <h3>数据库一致性</h3>
-              <span class="sub">CC Switch 的 skills 表 vs 技能文件夹</span>
             </div>
             <pre class="out" id="db-out">尚未检查。点击上方「检查数据库」开始。</pre>
             <div class="panel-foot"><span class="sub" id="db-note"></span></div>
@@ -1441,32 +1445,27 @@
 
       <!-- ========================================================== skills -->
       <section class="view" id="view-skills" hidden role="tabpanel" aria-labelledby="tab-skills" tabindex="0">
-        <div class="section-head"><h2>技能库</h2><span class="hint">支持多源切换、按分类与开发阶段筛选及选择性同步；增删操作作用于当前所选源目录</span></div>
         <section class="card skills-card">
           <div class="skills-top">
-            <div>
+            <div class="skills-title-group">
               <h2>全部技能</h2>
-              <div class="sub" id="skills-sub">读取中…</div>
+              <span class="sub" id="skills-sub">读取中…</span>
+              <span class="v-sep" aria-hidden="true"></span>
+              <div class="src-inline" id="skill-sources-bar">
+                <div id="skill-sources" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"></div>
+                <button type="button" class="btn sm ghost" id="btn-manage-src" title="管理多个 Skill 源目录"><span id="ic-manage-src"></span>管理源</button>
+              </div>
             </div>
             <div class="skills-top-actions">
-              <div class="seg" id="skill-view-seg" role="group" aria-label="视图切换">
-                <button type="button" class="seg-btn" data-mode="cards" aria-pressed="true"><span id="ic-view-cards"></span>卡片</button>
-                <button type="button" class="seg-btn" data-mode="table" aria-pressed="false"><span id="ic-view-table"></span>列表</button>
-              </div>
               <button type="button" class="btn" id="btn-sync-filtered" title="将当前分类/筛选结果选择性同步到指定 Agent"><span class="icon" id="ic-sync-cat"></span>同步当前筛选</button>
-              <button class="btn" id="btn-skills" title="重新读取技能列表（读每个 SKILL.md，比刷新状态慢）"><span class="icon" id="ic-skills"></span><span class="spin" id="spin-skills"></span>重新读取</button>
+              <button class="btn" id="btn-skills" title="重新读取技能列表"><span class="icon" id="ic-skills"></span><span class="spin" id="spin-skills"></span>重新读取</button>
               <button class="btn primary" id="btn-add-skill-2" title="从 .zip 压缩包安装技能到源目录"><span id="ic-add-2"></span>添加技能</button>
             </div>
           </div>
-          <div class="src-bar" id="skill-sources-bar">
-            <span class="src-bar-label">源库</span>
-            <div id="skill-sources" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"></div>
-            <button type="button" class="btn sm ghost" id="btn-manage-src" title="管理多个 Skill 源目录"><span id="ic-manage-src"></span>管理源目录</button>
+          <div class="skills-filters">
+            <div class="skill-cats" id="skill-cats"></div>
+            <div class="skill-subcats" id="skill-subcats" hidden></div>
           </div>
-          <!-- Category filter. `全部` groups the list by category; a chosen one
-               shows a flat list of that category only. -->
-          <div class="skill-cats" id="skill-cats"></div>
-          <div class="skill-subcats" id="skill-subcats" hidden></div>
           <div class="skills-tools">
             <div class="field">
               <span class="ic" id="ic-search"></span>
@@ -1477,6 +1476,10 @@
             <button type="button" class="toggle-chip" id="skill-only-gap" aria-pressed="false" title="只看还有目标没同步到的技能">只看没全覆盖的</button>
             <span class="grow"></span>
             <span class="count" id="skills-note"></span>
+            <div class="seg" id="skill-view-seg" role="group" aria-label="视图切换">
+              <button type="button" class="seg-btn" data-mode="cards" aria-pressed="true"><span id="ic-view-cards"></span>卡片</button>
+              <button type="button" class="seg-btn" data-mode="table" aria-pressed="false"><span id="ic-view-table"></span>列表</button>
+            </div>
           </div>
           <!-- Batch actions. Hidden until something is ticked, and listing the
                chosen names in place: a multi-delete is destructive, so the
@@ -1520,12 +1523,6 @@
         </section>
       </section>
     </div>
-
-    <footer>
-      <p>本页面由 <code>web-ui.ps1</code> 在 <b>本机回环地址</b>（127.0.0.1）上提供，外部网络无法访问；所有操作请求都需携带本页一次性令牌，其他网站无法调用。</p>
-      <p>同步采用「只认归属」的原则：只有带 <code>.skillbridge-copy</code> 标记或指向源目录的链接才会被创建、刷新或剪除，工具自己的技能目录永不改动。</p>
-      <p>图标 <a href="https://lucide.dev" target="_blank" rel="noreferrer">Lucide</a>、动效 <a href="https://motion.dev" target="_blank" rel="noreferrer">Motion One</a>、字形 Inter 与 JetBrains Mono 均已随仓库提供，见 <code>assets/README.md</code>；页面不请求任何外部地址。</p>
-    </footer>
   </div>
 </div>
 
@@ -1547,7 +1544,6 @@
            checkable against the table before the button is pressed. -->
       <ul class="del-names" id="del-names" hidden></ul>
       <ul class="consequences" id="del-effects"></ul>
-      <p class="muted" style="margin-top:12px;font-size:12.3px">这一步只删源目录里的文件夹，<b>不会</b>自动同步；删完可以再点「立即同步」把各目标里的残留剪掉。</p>
     </div>
     <div class="dialog-foot">
       <span class="muted" id="del-note" style="font-size:12.3px"></span>
@@ -1626,7 +1622,6 @@
       <button type="button" class="dialog-close" id="sync-sel-close" title="取消（Esc）" aria-label="取消选择性同步"></button>
     </div>
     <div class="dialog-body">
-      <p style="font-size:12px;color:var(--muted-foreground)">仅同步所选技能到勾选的 Agent（按目标配置自动采用 junction 或 copy 模式）；目标目录里已有的非 SkillBridge 同名技能会被安全跳过，不会覆盖。</p>
       <div class="del-names" id="sync-sel-skills" style="margin:0 0 14px;max-height:110px"></div>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <span style="font-size:12px;font-weight:600">选择目标 Agent</span>
@@ -1653,7 +1648,6 @@
     <div class="dialog-head">
       <div>
         <h2 id="src-title">管理 Skill 源目录</h2>
-        <div class="sub">可同时登记多个本地技能库并在界面中随时切换，不改动 CC Switch 数据库</div>
       </div>
       <button type="button" class="dialog-close" id="src-close" title="关闭（Esc）" aria-label="关闭源目录管理"></button>
     </div>
@@ -1968,7 +1962,7 @@
   /* ======================================================= views / tablist */
   var TABMETA = {
     sync:  { title: '同步状况', sub: 'config.json 的源目录、每个同步目标的实时状态', add: true },
-    skills: { title: '技能列表', sub: '源目录里全部技能的中文简介、覆盖情况与大小', add: true }
+    skills: { title: '技能列表', sub: '源目录里全部技能的中文简介、覆盖情况与大小', add: false }
   };
   var currentView = 'sync';
   function switchView(v) {
@@ -1987,7 +1981,7 @@
     }
     var m = TABMETA[v] || TABMETA.sync;
     $('view-title').textContent = m.title;
-    $('view-sub').textContent = m.sub;
+    if ($('view-sub')) $('view-sub').textContent = m.sub;
     $('btn-add-skill').hidden = !m.add;
     var show = v === 'skills' ? $('view-skills') : $('view-sync');
     var hide = v === 'skills' ? $('view-sync') : $('view-skills');
@@ -2465,7 +2459,6 @@
     }
 
     $('skills-sub').textContent = total + ' 个技能 · ' + (skillsData.categories || []).length + ' 个分类' +
-      (skillsData.source ? (' · ' + skillsData.source) : '') +
       (skillsData.source_exists ? '' : ' · 源目录不存在');
     $('skills-note').textContent = '显示 ' + rows.length + ' / ' + total + ' 个';
     if (!rows.length) {
@@ -2499,7 +2492,7 @@
             '<div class="card-group-head" role="button" tabindex="0" aria-expanded="true">' +
             '<span class="skill-caret">' + icon('ChevronDown', 13) + '</span>' +
             '<span class="skill-group-name">' + esc(name) + '</span>' +
-            '<span class="skill-group-desc truncate" title="' + esc(desc) + '">' + esc(desc) + '</span>' +
+            '<span class="grow"></span>' +
             '<span class="skill-group-count num' + (allFull ? ' all' : '') + '">' + items.length + ' 个</span></div>' +
             '<div class="skill-card-grid">' + items.map(skillCardHtml).join('') + '</div></div>';
         }).join('');
@@ -2529,7 +2522,7 @@
           '<div class="skill-group-head" role="button" tabindex="0" aria-expanded="true">' +
           '<span class="skill-caret">' + icon('ChevronDown', 13) + '</span>' +
           '<span class="skill-group-name">' + esc(name) + '</span>' +
-          '<span class="skill-group-desc truncate" title="' + esc(desc) + '">' + esc(desc) + '</span>' +
+          '<span class="grow"></span>' +
           '<span class="skill-group-count num' + (allFull ? ' all' : '') + '">' + items.length + '</span></div>' +
           '<div class="skill-group-body">' + items.map(function (s) {
             return skillRow(s) + (skillState.open[s.name]
