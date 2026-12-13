@@ -498,6 +498,48 @@ function Read-RunStatus {
     }
 }
 
+function Get-RunRecordPath {
+    # Records the skill count seen by the last run that actually linked
+    # something. Separate from .skillbridge-status.json because that file is
+    # overwritten by a FAILED run too, and a failed run must not lower the bar
+    # the next run is measured against.
+    param([string]$LogPath)
+    Join-Path (Split-Path -Parent $LogPath) '.skillbridge-lastcount.json'
+}
+
+function Get-LastSyncedSkillCount {
+    # Baseline for the shrink guard in sync-skills.ps1 / sync-skills.sh.
+    # 0 means "no usable baseline yet" (first run, or an unreadable record),
+    # which callers must treat as "cannot tell" rather than "count was zero".
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return 0 }
+    try {
+        $rec = [IO.File]::ReadAllText($Path) | ConvertFrom-Json
+        $n = 0
+        if ([int]::TryParse([string]$rec.skill_count, [ref]$n) -and $n -gt 0) { return $n }
+    } catch {
+        # A corrupt record must not block syncing forever; fall through.
+    }
+    return 0
+}
+
+function Write-LastSyncedSkillCount {
+    param([string]$Path, [int]$Count)
+    if ($Count -le 0) { return }
+    try {
+        $record = [ordered]@{
+            skill_count = $Count
+            at          = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+        }
+        [IO.File]::WriteAllText(
+            $Path,
+            ($record | ConvertTo-Json -Compress -Depth 3),
+            (New-Object Text.UTF8Encoding($false)))
+    } catch {
+        # Best effort: losing the baseline only weakens the guard next run.
+    }
+}
+
 function Show-StatusToast {
     # Surfaced for runs nobody is watching (the scheduled task runs hidden).
     # Best effort: no desktop, or CI, means silently stay quiet.
@@ -583,7 +625,8 @@ function Get-SkillCatalog {
     # description stays in the payload as a fallback.
     $empty = [pscustomobject]@{
         categories = @()
-        notes      = @{}   # skill name -> @{ cat = ''; desc = '' }
+        subcats    = @{}   # cat id -> array of @{ id = ''; name = '' }
+        notes      = @{}   # skill name -> @{ cat = ''; subcat = ''; desc = '' }
         unknown    = @()   # category ids used by a skill but not declared
         path       = $Path
         loaded     = $false
@@ -604,16 +647,26 @@ function Get-SkillCatalog {
     foreach ($c in @($json.categories)) {
         if ($c.id) { $known[[string]$c.id] = $true }
     }
+    $subcats = @{}
+    if ($json.PSObject.Properties['subcats'] -and $null -ne $json.subcats) {
+        foreach ($sp in @($json.subcats.PSObject.Properties)) {
+            $subcats[[string]$sp.Name] = @($sp.Value | ForEach-Object {
+                [pscustomobject]@{ id = [string]$_.id; name = [string]$_.name }
+            })
+        }
+    }
     $notes = @{}
     foreach ($p in @($json.skills.PSObject.Properties)) {
         $cat = [string]$p.Value.cat
         if (-not $cat) { continue }
-        $notes[$p.Name] = [pscustomobject]@{ cat = $cat; desc = [string]$p.Value.desc }
+        $sub = if ($p.Value.PSObject.Properties['subcat'] -and $p.Value.subcat) { [string]$p.Value.subcat } else { '' }
+        $notes[$p.Name] = [pscustomobject]@{ cat = $cat; subcat = $sub; desc = [string]$p.Value.desc }
         if (-not $known.ContainsKey($cat)) { $empty.unknown += $cat }
     }
     $empty.categories = @($json.categories | ForEach-Object {
         [pscustomobject]@{ id = [string]$_.id; name = [string]$_.name; desc = [string]$_.desc }
     })
+    $empty.subcats = $subcats
     $empty.notes  = $notes
     $empty.loaded = $true
     return $empty
@@ -622,7 +675,8 @@ function Get-SkillCatalog {
 function Get-SkillBridgeSkills {
     param(
         [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
-        [string]$CatalogPath = (Join-Path $PSScriptRoot 'skill-catalog.zh-CN.json')
+        [string]$CatalogPath = (Join-Path $PSScriptRoot 'skill-catalog.zh-CN.json'),
+        [string]$SourcePath = ''
     )
     # The per-skill view behind the dashboard's skill browser: what a skill is
     # (name, description, how many files, how big, when it last changed), which
@@ -635,16 +689,19 @@ function Get-SkillBridgeSkills {
         generated_at  = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
         source        = ''
         source_exists = $false
+        sources       = @()
         count         = 0
         targets       = @()
         categories    = @()
+        subcats       = @()
         skills        = @()
         error         = ''
     }
 
-    $snapshot = Get-SkillBridgeStatus -ConfigPath $ConfigPath -SkipFingerprints -IncludeSyncMap
+    $snapshot = Get-SkillBridgeStatus -ConfigPath $ConfigPath -SkipFingerprints -IncludeSyncMap -SourcePath $SourcePath
     $result.source        = $snapshot.source
     $result.source_exists = $snapshot.source_exists
+    $result.sources       = $snapshot.sources
     # Just enough per target for the skill rows to explain the coverage numbers.
     $result.targets       = @($snapshot.targets | ForEach-Object {
         [pscustomobject]@{ name = $_.name; mode = $_.mode; exists = $_.exists }
@@ -658,12 +715,19 @@ function Get-SkillBridgeSkills {
     $catalog = Get-SkillCatalog -Path $CatalogPath
     $catName = @{}
     foreach ($c in $catalog.categories) { $catName[$c.id] = $c.name }
+    $subName = @{}
+    foreach ($k in $catalog.subcats.Keys) {
+        foreach ($sc in @($catalog.subcats[$k])) {
+            $subName["$k`:$($sc.id)"] = $sc.name
+        }
+    }
     # Skills the catalog says nothing about land in one bucket rather than
     # disappearing from the list — an uncatalogued skill is a documentation gap,
     # not something to hide.
     $otherId = 'other'
     $catCount = @{}
     $catCovered = @{}
+    $subCount = @{}
 
     # Same two rules as sync-skills.ps1: `_archived/` is not a skill, and a
     # folder without SKILL.md is not one either.
@@ -688,7 +752,12 @@ function Get-SkillBridgeSkills {
         $note = $null
         if ($catalog.notes.ContainsKey($dir.Name)) { $note = $catalog.notes[$dir.Name] }
         $catId = if ($note -and $note.cat) { [string]$note.cat } else { $otherId }
+        $subId = if ($note -and $note.subcat) { [string]$note.subcat } else { '' }
         $catCount[$catId] = 1 + $(if ($catCount.ContainsKey($catId)) { $catCount[$catId] } else { 0 })
+        if ($subId) {
+            $subKey = "$catId`:$subId"
+            $subCount[$subKey] = 1 + $(if ($subCount.ContainsKey($subKey)) { $subCount[$subKey] } else { 0 })
+        }
         $covered = $false
 
         # `has` maps target name -> what is actually on disk there ("link" or
@@ -727,12 +796,15 @@ function Get-SkillBridgeSkills {
             $catCovered[$catId] = 1 + $(if ($catCovered.ContainsKey($catId)) { $catCovered[$catId] } else { 0 })
         }
 
+        $subNameVal = if ($subId -and $subName.ContainsKey("$catId`:$subId")) { $subName["$catId`:$subId"] } else { '' }
         $skills += [pscustomobject]@{
             name        = $dir.Name
             description = $meta.description
             intro       = if ($note) { [string]$note.desc } else { '' }
             cat         = $catId
             cat_name    = if ($catName.ContainsKey($catId)) { $catName[$catId] } else { '其他' }
+            subcat      = $subId
+            subcat_name = $subNameVal
             covered     = $covered
             files       = $files.Count
             size        = $size
@@ -761,7 +833,19 @@ function Get-SkillBridgeSkills {
             count = [int]$catCount[$otherId]; covered = [int]$catCovered[$otherId]
         }
     }
+    $subs = @()
+    foreach ($catKey in $catalog.subcats.Keys) {
+        foreach ($sc in @($catalog.subcats[$catKey])) {
+            $k = "$catKey`:$($sc.id)"
+            if ($subCount.ContainsKey($k)) {
+                $subs += [pscustomobject]@{
+                    cat = $catKey; id = $sc.id; name = $sc.name; count = [int]$subCount[$k]
+                }
+            }
+        }
+    }
     $result.categories = @($cats)
+    $result.subcats    = @($subs)
     $result.count  = $skills.Count
     $result.skills = @($skills)
     return [pscustomobject]$result
@@ -794,6 +878,349 @@ function Get-SkillBridgeSourceDir {
     return ([string](Expand-EnvPath ([string]$config.source))).Trim()
 }
 
+function Get-SkillBridgeSources {
+    param([string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'))
+    $config = Read-ConfigFile $ConfigPath
+    if ($null -eq $config) { return @() }
+    $activePath = ([string](Expand-EnvPath ([string]$config.source))).Trim()
+    $out = @()
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+
+    if ($config.PSObject.Properties['sources'] -and $null -ne $config.sources) {
+        foreach ($item in @($config.sources)) {
+            $rawPath = [string]$item.path
+            if ([string]::IsNullOrWhiteSpace($rawPath)) { continue }
+            $expPath = ([string](Expand-EnvPath $rawPath)).Trim()
+            if ($seen.Contains($expPath)) { continue }
+            [void]$seen.Add($expPath)
+            $exists = [bool](Test-Path -LiteralPath $expPath)
+            $cnt = 0
+            if ($exists) {
+                $cnt = @(Get-ChildItem -LiteralPath $expPath -Directory -ErrorAction SilentlyContinue |
+                    Where-Object { -not $_.Name.StartsWith('_') -and (Test-Path (Join-Path $_.FullName 'SKILL.md')) }).Count
+            }
+            $id = if ($item.id) { [string]$item.id } else { ($expPath -replace '[^A-Za-z0-9_-]', '_').ToLowerInvariant() }
+            $name = if ($item.name) { [string]$item.name } else { Split-Path -Leaf $expPath }
+            $out += [pscustomobject]@{
+                id          = $id
+                name        = $name
+                path        = $expPath
+                raw_path    = $rawPath
+                exists      = $exists
+                skill_count = $cnt
+                active      = [bool](Test-SameResolvedPath $expPath $activePath)
+            }
+        }
+    }
+    if ($activePath -and -not $seen.Contains($activePath)) {
+        $exists = [bool](Test-Path -LiteralPath $activePath)
+        $cnt = 0
+        if ($exists) {
+            $cnt = @(Get-ChildItem -LiteralPath $activePath -Directory -ErrorAction SilentlyContinue |
+                Where-Object { -not $_.Name.StartsWith('_') -and (Test-Path (Join-Path $_.FullName 'SKILL.md')) }).Count
+        }
+        $out = @([pscustomobject]@{
+            id          = 'default'
+            name        = (Split-Path -Leaf $activePath)
+            path        = $activePath
+            raw_path    = [string]$config.source
+            exists      = $exists
+            skill_count = $cnt
+            active      = $true
+        }) + $out
+    }
+    return @($out)
+}
+
+function Resolve-SkillBridgeSourcePath {
+    param(
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
+        [string]$SourceKey = ''
+    )
+    if ([string]::IsNullOrWhiteSpace($SourceKey)) {
+        return (Get-SkillBridgeSourceDir -ConfigPath $ConfigPath)
+    }
+    $list = Get-SkillBridgeSources -ConfigPath $ConfigPath
+    foreach ($s in $list) {
+        if ($s.id -eq $SourceKey -or [string]::Equals($s.path, $SourceKey, [StringComparison]::OrdinalIgnoreCase)) {
+            return $s.path
+        }
+    }
+    return ''
+}
+
+function Save-SkillBridgeConfigWithSources {
+    param(
+        [Parameter(Mandatory = $true)]$Config,
+        [Parameter(Mandatory = $true)][string]$ConfigPath,
+        [string]$NewSource,
+        $NewSources
+    )
+    $targets = [ordered]@{}
+    if ($Config.targets) {
+        foreach ($p in $Config.targets.PSObject.Properties) { $targets[$p.Name] = $p.Value }
+    }
+    $srcVal = if ($NewSource) { $NewSource } else { [string]$Config.source }
+    $json = ConvertTo-SkillBridgeConfig `
+        -Comment  ([string]$Config.'$comment') `
+        -LinkType $(if ($Config.link_type) { [string]$Config.link_type } else { 'junction' }) `
+        -Source   $srcVal `
+        -Exclude  @($Config.exclude) `
+        -Targets  $targets `
+        -Autolink $Config.autolink `
+        -CheckDb  ([bool]$Config.check_db) `
+        -Sources  $NewSources
+    [System.IO.File]::WriteAllText($ConfigPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+}
+
+function Set-SkillBridgeActiveSource {
+    param(
+        [string]$SourceId,
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json')
+    )
+    $config = Read-ConfigFile $ConfigPath
+    if ($null -eq $config) { return [pscustomobject]@{ ok = $false; error = "could not parse config: $ConfigPath" } }
+    $list = Get-SkillBridgeSources -ConfigPath $ConfigPath
+    $match = $null
+    foreach ($s in $list) {
+        if ($s.id -eq $SourceId) { $match = $s; break }
+    }
+    if ($null -eq $match) { return [pscustomobject]@{ ok = $false; error = "source not found: $SourceId" } }
+    if (-not $match.exists) { return [pscustomobject]@{ ok = $false; error = "source directory does not exist: $($match.path)" } }
+    $sourcesRaw = if ($config.PSObject.Properties['sources'] -and $null -ne $config.sources) { @($config.sources) } else { $null }
+    Save-SkillBridgeConfigWithSources -Config $config -ConfigPath $ConfigPath -NewSource $match.raw_path -NewSources $sourcesRaw
+    return [pscustomobject]@{ ok = $true; active = $match; sources = (Get-SkillBridgeSources -ConfigPath $ConfigPath) }
+}
+
+function Add-SkillBridgeSource {
+    param(
+        [string]$Name,
+        [string]$Path,
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json')
+    )
+    $cleanName = ([string]$Name).Trim()
+    $rawPath = ([string]$Path).Trim()
+    if (-not $cleanName -or -not $rawPath) {
+        return [pscustomobject]@{ ok = $false; error = '请填写源目录名称和路径' }
+    }
+    $expPath = ([string](Expand-EnvPath $rawPath)).Trim()
+    if (-not (Test-Path -LiteralPath $expPath -PathType Container)) {
+        return [pscustomobject]@{ ok = $false; error = "目录不存在：$expPath" }
+    }
+    $config = Read-ConfigFile $ConfigPath
+    if ($null -eq $config) { return [pscustomobject]@{ ok = $false; error = "could not parse config: $ConfigPath" } }
+    $existing = @(Get-SkillBridgeSources -ConfigPath $ConfigPath)
+    foreach ($s in $existing) {
+        if (Test-SameResolvedPath $s.path $expPath) {
+            return [pscustomobject]@{ ok = $false; error = "该目录已在源列表中（$($s.name)）" }
+        }
+    }
+    $idBase = ($cleanName -replace '[^A-Za-z0-9_-]', '-').Trim('-').ToLowerInvariant()
+    if (-not $idBase) { $idBase = 'src' }
+    $id = $idBase
+    $idx = 2
+    while ($existing | Where-Object { $_.id -eq $id }) { $id = "$idBase-$idx"; $idx++ }
+    $sourcesList = @()
+    foreach ($s in $existing) { $sourcesList += [pscustomobject]@{ id = $s.id; name = $s.name; path = $s.raw_path } }
+    $sourcesList += [pscustomobject]@{ id = $id; name = $cleanName; path = $rawPath }
+    Save-SkillBridgeConfigWithSources -Config $config -ConfigPath $ConfigPath -NewSources $sourcesList
+    return [pscustomobject]@{ ok = $true; added_id = $id; sources = (Get-SkillBridgeSources -ConfigPath $ConfigPath) }
+}
+
+function Remove-SkillBridgeSource {
+    param(
+        [string]$SourceId,
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json')
+    )
+    $config = Read-ConfigFile $ConfigPath
+    if ($null -eq $config) { return [pscustomobject]@{ ok = $false; error = "could not parse config: $ConfigPath" } }
+    $existing = @(Get-SkillBridgeSources -ConfigPath $ConfigPath)
+    $target = $existing | Where-Object { $_.id -eq $SourceId } | Select-Object -First 1
+    if ($null -eq $target) { return [pscustomobject]@{ ok = $false; error = "未找到源目录：$SourceId" } }
+    if ($target.active) { return [pscustomobject]@{ ok = $false; error = '不能移除当前正在使用的源目录，请先切换到其他源' } }
+    $sourcesList = @()
+    foreach ($s in $existing) {
+        if ($s.id -eq $SourceId) { continue }
+        $sourcesList += [pscustomobject]@{ id = $s.id; name = $s.name; path = $s.raw_path }
+    }
+    Save-SkillBridgeConfigWithSources -Config $config -ConfigPath $ConfigPath -NewSources $sourcesList
+    return [pscustomobject]@{ ok = $true; sources = (Get-SkillBridgeSources -ConfigPath $ConfigPath) }
+}
+
+function Get-SkillBridgeSkillDetail {
+    param(
+        [string]$Name,
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
+        [string]$SourcePath = ''
+    )
+    if (-not (Test-SkillName $Name)) {
+        return [pscustomobject]@{ ok = $false; error = "invalid skill name: '$Name'" }
+    }
+    $src = if ($SourcePath) { $SourcePath } else { Get-SkillBridgeSourceDir -ConfigPath $ConfigPath }
+    if (-not $src -or -not (Test-Path -LiteralPath $src)) {
+        return [pscustomobject]@{ ok = $false; error = "source dir not found: $src" }
+    }
+    $dir = Join-Path $src $Name
+    $md = Join-Path $dir 'SKILL.md'
+    if (-not (Test-Path -LiteralPath $md)) {
+        return [pscustomobject]@{ ok = $false; error = "SKILL.md not found for '$Name'" }
+    }
+    $raw = [IO.File]::ReadAllText($md, [Text.Encoding]::UTF8)
+    $files = @(Get-ChildItem -LiteralPath $dir -Recurse -File -Force -ErrorAction SilentlyContinue |
+        Where-Object { -not (Test-ReparsePoint $_) -and $_.FullName -notmatch '\\(node_modules|\.git)\\' } |
+        ForEach-Object {
+            $rel = $_.FullName.Substring($dir.Length).TrimStart('\', '/')
+            [pscustomobject]@{ path = $rel; size = [long]$_.Length }
+        } | Select-Object -First 80)
+    return [pscustomobject]@{
+        ok       = $true
+        name     = $Name
+        path     = $dir
+        markdown = $raw
+        files    = @($files)
+    }
+}
+
+function Invoke-SkillBridgeSelectiveSync {
+    param(
+        [string[]]$Names,
+        [string[]]$Targets,
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
+        [string]$SourcePath = ''
+    )
+    $res = [ordered]@{
+        ok      = $false
+        created = 0
+        updated = 0
+        skipped = 0
+        failed  = 0
+        details = @()
+        error   = ''
+    }
+    if (-not $Names -or $Names.Count -eq 0) { $res.error = '请至少选择一个技能'; return [pscustomobject]$res }
+    if (-not $Targets -or $Targets.Count -eq 0) { $res.error = '请至少选择一个同步目标 Agent'; return [pscustomobject]$res }
+    $config = Read-ConfigFile $ConfigPath
+    if ($null -eq $config) { $res.error = "could not parse config: $ConfigPath"; return [pscustomobject]$res }
+    $src = if ($SourcePath) { $SourcePath } else { ([string](Expand-EnvPath ([string]$config.source))).Trim() }
+    if (-not $src -or -not (Test-Path -LiteralPath $src)) { $res.error = "source dir not found: $src"; return [pscustomobject]$res }
+    $linkType = if ($config.link_type -eq 'symlink') { 'SymbolicLink' } else { 'Junction' }
+
+    $validSkills = @()
+    foreach ($n in $Names) {
+        if (-not (Test-SkillName $n)) {
+            $res.failed++
+            $res.details += [pscustomobject]@{ skill = $n; target = ''; status = 'failed'; message = 'invalid skill name' }
+            continue
+        }
+        $sdir = Join-Path $src $n
+        if (-not (Test-Path -LiteralPath (Join-Path $sdir 'SKILL.md'))) {
+            $res.failed++
+            $res.details += [pscustomobject]@{ skill = $n; target = ''; status = 'failed'; message = 'SKILL.md not found' }
+            continue
+        }
+        $validSkills += [pscustomobject]@{ Name = $n; FullName = $sdir }
+    }
+    if ($validSkills.Count -eq 0) { $res.error = '没有有效的可同步技能'; return [pscustomobject]$res }
+
+    $targetSpecs = @()
+    $targetSet = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    foreach ($tn in $Targets) { [void]$targetSet.Add($tn) }
+    if ($config.targets) {
+        foreach ($entry in $config.targets.PSObject.Properties) {
+            if (-not $targetSet.Contains($entry.Name)) { continue }
+            $spec = Get-TargetSpec $entry.Value -Name $entry.Name
+            $targetSpecs += [pscustomobject]@{ Name = $entry.Name; Path = $spec.Path; Mode = $spec.Mode }
+        }
+    }
+    if ($targetSpecs.Count -eq 0) { $res.error = '没有匹配到配置中的目标 Agent'; return [pscustomobject]$res }
+
+    $logLines = @()
+    foreach ($t in $targetSpecs) {
+        $tool = $t.Name
+        $tdir = Resolve-TargetPath $t.Path
+        if (-not (Assert-ExpandablePath $tdir "target '$tool'")) {
+            $res.failed++
+            $res.details += [pscustomobject]@{ skill = '*'; target = $tool; status = 'failed'; message = 'unresolved path' }
+            continue
+        }
+        if ($t.Mode -eq 'copy' -and (Test-SameResolvedPath $tdir $src)) {
+            $res.skipped++
+            continue
+        }
+        if (-not (Test-Path -LiteralPath $tdir)) {
+            New-Item -ItemType Directory -Path $tdir -Force | Out-Null
+        }
+        $managed = if ($t.Mode -eq 'copy') { Read-ManagedSkills $tdir } else { $null }
+
+        foreach ($s in $validSkills) {
+            $dest = Join-Path $tdir $s.Name
+            $existing = Get-Item -Path $dest -Force -ErrorAction SilentlyContinue
+            if ($t.Mode -eq 'copy') {
+                $ours = Test-OurSkillEntry $existing $src
+                if ($null -ne $existing -and -not $ours) {
+                    $res.skipped++
+                    $res.details += [pscustomobject]@{ skill = $s.Name; target = $tool; status = 'skipped'; message = '目标已有同名非 SkillBridge 技能（安全跳过）' }
+                    continue
+                }
+                if ($null -ne $existing -and $ours -and -not (Test-ReparsePoint $existing)) {
+                    if ((Get-SkillFingerprint $s.FullName) -eq (Get-SkillFingerprint $existing.FullName)) {
+                        $res.skipped++
+                        [void]$managed.Add($s.Name)
+                        continue
+                    }
+                }
+                try {
+                    Copy-SkillDirectory -Source $s.FullName -Destination $dest -WriteMarker
+                    if ($null -ne $existing) {
+                        $res.updated++
+                        $logLines += "selective updated $tool : $($s.Name)"
+                        $res.details += [pscustomobject]@{ skill = $s.Name; target = $tool; status = 'updated'; message = 'copy updated' }
+                    } else {
+                        $res.created++
+                        $logLines += "selective created $tool : $($s.Name)"
+                        $res.details += [pscustomobject]@{ skill = $s.Name; target = $tool; status = 'created'; message = 'copy created' }
+                    }
+                    [void]$managed.Add($s.Name)
+                } catch {
+                    $res.failed++
+                    $logLines += "selective FAILED $tool : $($s.Name) -> $($_.Exception.Message)"
+                    $res.details += [pscustomobject]@{ skill = $s.Name; target = $tool; status = 'failed'; message = $_.Exception.Message }
+                }
+                continue
+            }
+
+            if ($null -ne $existing) {
+                $res.skipped++
+                continue
+            }
+            try {
+                New-Item -ItemType $linkType -Path $dest -Target $s.FullName -ErrorAction Stop | Out-Null
+                $res.created++
+                $logLines += "selective created $tool : $($s.Name)"
+                $res.details += [pscustomobject]@{ skill = $s.Name; target = $tool; status = 'created'; message = 'junction created' }
+            } catch {
+                if ($_.Exception.Message -match 'exists') {
+                    $res.skipped++
+                } else {
+                    $res.failed++
+                    $logLines += "selective FAILED $tool : $($s.Name) -> $($_.Exception.Message)"
+                    $res.details += [pscustomobject]@{ skill = $s.Name; target = $tool; status = 'failed'; message = $_.Exception.Message }
+                }
+            }
+        }
+        if ($t.Mode -eq 'copy') {
+            Write-ManagedSkills -TargetDir $tdir -Names $managed
+        }
+    }
+
+    $logPath = Join-Path (Split-Path -Parent $ConfigPath) 'sync-skills.log'
+    $summary = "== selective $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | skills=$($validSkills.Count) targets=$($targetSpecs.Count) created=$($res.created) updated=$($res.updated) skipped=$($res.skipped) failed=$($res.failed) =="
+    $logLines += $summary
+    Write-Log -Lines $logLines -Path $logPath
+    $res.ok = ($res.failed -eq 0)
+    return [pscustomobject]$res
+}
+
 function Remove-SkillDirectoryTree {
     param([string]$Path)
     # Never Remove-Item -Recurse on the tree itself: going through
@@ -809,7 +1236,8 @@ function Remove-SkillDirectoryTree {
 function Remove-SkillBridgeSkill {
     param(
         [string]$Name,
-        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json')
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
+        [string]$SourcePath = ''
     )
     # Deletes one source skill folder, after proving it is one of ours to
     # delete. Deliberately not a sync: the 21 targets then hold orphans, which
@@ -824,7 +1252,7 @@ function Remove-SkillBridgeSkill {
         size  = [long]0
         error = ''
     }
-    $src = Get-SkillBridgeSourceDir -ConfigPath $ConfigPath
+    $src = if ($SourcePath) { $SourcePath } else { Get-SkillBridgeSourceDir -ConfigPath $ConfigPath }
     if (-not $src -or -not (Test-Path -LiteralPath $src)) {
         $result.error = "source dir not found: $src (check config.json)"
         return [pscustomobject]$result
@@ -877,7 +1305,8 @@ function Remove-SkillBridgeSkill {
 function Remove-SkillBridgeSkills {
     param(
         [string[]]$Names,
-        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json')
+        [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
+        [string]$SourcePath = ''
     )
     $MaxBatch = 200
     $result = [ordered]@{
@@ -905,7 +1334,7 @@ function Remove-SkillBridgeSkills {
     $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
     foreach ($n in $asked) { [void]$seen.Add($n) }
     foreach ($n in $seen) {
-        $one = Remove-SkillBridgeSkill -Name $n -ConfigPath $ConfigPath
+        $one = Remove-SkillBridgeSkill -Name $n -ConfigPath $ConfigPath -SourcePath $SourcePath
         if ($one.ok) {
             $result.deleted += [pscustomobject]@{ name = $one.name; files = $one.files; size = $one.size }
             $result.files += [int]$one.files
@@ -1003,7 +1432,8 @@ function Import-SkillBridgeSkillZip {
         [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
         [int]$MaxUploadBytes    = 33554432,   # 32 MB of packet
         [int]$MaxExtractedBytes = 268435456,  # 256 MB unpacked (zip bomb ceiling)
-        [int]$MaxFiles          = 20000
+        [int]$MaxFiles          = 20000,
+        [string]$SourcePath     = ''
     )
     # Installs the skill folders inside an uploaded .zip into the source.
     #
@@ -1028,7 +1458,7 @@ function Import-SkillBridgeSkillZip {
         $result.error = 'not a zip file (a zip starts with the bytes PK)'
         return [pscustomobject]$result
     }
-    $src = Get-SkillBridgeSourceDir -ConfigPath $ConfigPath
+    $src = if ($SourcePath) { $SourcePath } else { Get-SkillBridgeSourceDir -ConfigPath $ConfigPath }
     if (-not $src -or -not (Test-Path -LiteralPath $src)) {
         $result.error = "source dir not found: $src (check config.json)"
         return [pscustomobject]$result
@@ -1147,7 +1577,8 @@ function Get-SkillBridgeStatus {
         # for the entries of ours that match a source skill. Only the skill
         # browser needs it; the snapshot the UI polls every 15 seconds stays
         # small without it (~2000 fewer strings on this machine).
-        [switch]$IncludeSyncMap
+        [switch]$IncludeSyncMap,
+        [string]$SourcePath = ''
     )
     # ONE snapshot of the whole setup - source, every target, last run - shared
     # by detect-tools.ps1, the health check and the web UI. They read the same
@@ -1170,6 +1601,7 @@ function Get-SkillBridgeStatus {
         config_path   = $ConfigPath
         source        = ''
         source_exists = $false
+        sources       = @()
         skill_count   = 0
         skills        = @()
         link_type     = 'junction'
@@ -1191,9 +1623,10 @@ function Get-SkillBridgeStatus {
         return [pscustomobject]$snapshot
     }
 
-    $src = ([string](Expand-EnvPath ([string]$config.source))).Trim()
+    $src = if ($SourcePath) { $SourcePath.Trim() } else { ([string](Expand-EnvPath ([string]$config.source))).Trim() }
     $snapshot.source        = $src
     $snapshot.source_exists = [bool](Test-Path -LiteralPath $src)
+    $snapshot.sources       = @(Get-SkillBridgeSources -ConfigPath $ConfigPath)
     $snapshot.link_type     = if ($config.link_type) { [string]$config.link_type } else { 'junction' }
     $snapshot.check_db      = if ($null -ne $config.check_db) { [bool]$config.check_db } else { $false }
     $defaults = Get-AutolinkDefaults $config.autolink
@@ -1479,7 +1912,8 @@ function ConvertTo-SkillBridgeConfig {
         $Exclude,
         [System.Collections.IDictionary]$Targets,
         $Autolink,
-        [bool]$CheckDb = $false
+        [bool]$CheckDb = $false,
+        $Sources = $null
     )
     $esc = { param($s) ([string]$s).Replace('\', '\\').Replace('"', '\"') }
     $d = Get-AutolinkDefaults $Autolink
@@ -1495,6 +1929,19 @@ function ConvertTo-SkillBridgeConfig {
     [void]$sb.AppendLine('  "$comment": "' + (& $esc $Comment) + '",')
     [void]$sb.AppendLine('  "link_type": "' + (& $esc $LinkType) + '",')
     [void]$sb.AppendLine('  "source": "' + (& $esc $Source) + '",')
+    $srcArr = @($Sources | Where-Object { $null -ne $_ -and $_.path })
+    if ($srcArr.Count -gt 0) {
+        [void]$sb.AppendLine('  "sources": [')
+        for ($si = 0; $si -lt $srcArr.Count; $si++) {
+            $sComma = if ($si -lt $srcArr.Count - 1) { ',' } else { '' }
+            $sItem = $srcArr[$si]
+            $sId = if ($sItem.id) { [string]$sItem.id } else { "src-$si" }
+            $sName = if ($sItem.name) { [string]$sItem.name } else { $sId }
+            $sPath = [string]$sItem.path
+            [void]$sb.AppendLine('    { "id": "' + (& $esc $sId) + '", "name": "' + (& $esc $sName) + '", "path": "' + (& $esc $sPath) + '" }' + $sComma)
+        }
+        [void]$sb.AppendLine('  ],')
+    }
     [void]$sb.AppendLine('  "exclude": ' + $excludeJson + ',')
     [void]$sb.AppendLine('  "targets": {')
     $names = @($Targets.Keys)
@@ -1646,6 +2093,7 @@ function Merge-SkillBridgeToolTargets {
     }
     $mLinkType = if ($existing.link_type) { [string]$existing.link_type } else { 'junction' }
     $mCheckDb  = if ($null -ne $existing.check_db) { [bool]$existing.check_db } else { $false }
+    $mSources  = if ($existing.PSObject.Properties['sources'] -and $null -ne $existing.sources) { @($existing.sources) } else { $null }
     $json = ConvertTo-SkillBridgeConfig `
         -Comment  $mComment `
         -LinkType $mLinkType `
@@ -1653,7 +2101,8 @@ function Merge-SkillBridgeToolTargets {
         -Exclude  $excludeList `
         -Targets  $merged `
         -Autolink $existing.autolink `
-        -CheckDb  $mCheckDb
+        -CheckDb  $mCheckDb `
+        -Sources  $mSources
     [System.IO.File]::WriteAllText($ConfigPath, $json, (New-Object System.Text.UTF8Encoding($false)))
 
     # Re-read what was actually written. A half-written config would turn the

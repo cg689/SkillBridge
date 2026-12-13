@@ -322,22 +322,17 @@ function Read-JsonField {
     return ([string]$prop.Value).Trim()
 }
 
-function Read-JsonNamesField {
-    # Reads the "names" array out of a request body, or $null when the field is
-    # missing, is not an array, or holds nothing but blanks — the caller answers
-    # 400 rather than guessing what was meant. Unary comma on the way out,
-    # because PowerShell flattens a returned one-element array into a plain
-    # string and the caller would then count characters.
-    param([byte[]]$Body)
+function Read-JsonStringArrayField {
+    # Reads a string-array field out of a JSON request body, or $null when missing
+    # or not an array / empty. Unary comma prevents PowerShell 5.1 single-item unwrapping.
+    param([byte[]]$Body, [string]$Field = 'names')
     if ($null -eq $Body -or $Body.Length -eq 0) { return $null }
     try {
         $obj = [Text.Encoding]::UTF8.GetString($Body) | ConvertFrom-Json
     } catch { return $null }
     if ($null -eq $obj) { return $null }
-    $prop = $obj.PSObject.Properties['names']
+    $prop = $obj.PSObject.Properties[$Field]
     if ($null -eq $prop -or $null -eq $prop.Value) { return $null }
-    # A JSON string also lands here as a single value; only a real array counts,
-    # so "names": "demo-skill" is a 400 and not a one-skill batch.
     if ($prop.Value -isnot [array]) { return $null }
     $out = New-Object 'System.Collections.Generic.List[string]'
     foreach ($n in @($prop.Value)) {
@@ -347,6 +342,26 @@ function Read-JsonNamesField {
     }
     if ($out.Count -eq 0) { return $null }
     return , [string[]]$out.ToArray()
+}
+
+function Read-JsonNamesField {
+    param([byte[]]$Body)
+    return (Read-JsonStringArrayField -Body $Body -Field 'names')
+}
+
+function Get-QueryParam {
+    param([string]$Query, [string]$Key)
+    if ([string]::IsNullOrWhiteSpace($Query)) { return '' }
+    foreach ($pair in ($Query -split '&')) {
+        if (-not $pair) { continue }
+        $eq = $pair.IndexOf('=')
+        if ($eq -lt 0) { continue }
+        $k = [Uri]::UnescapeDataString(($pair.Substring(0, $eq) -replace '\+', ' '))
+        if ($k -eq $Key) {
+            return [Uri]::UnescapeDataString(($pair.Substring($eq + 1) -replace '\+', ' '))
+        }
+    }
+    return ''
 }
 
 function Read-Base64Field {
@@ -424,13 +439,40 @@ function Handle-Request {
 
     switch -Regex ($req.path) {
         '^/api/status$' {
-            Send-Json -Context $req -Value (Get-SkillBridgeStatus -ConfigPath $ConfigPath)
+            $srcKey = Get-QueryParam -Query $req.query -Key 'source'
+            $srcPath = if ($srcKey) { Resolve-SkillBridgeSourcePath -ConfigPath $ConfigPath -SourceKey $srcKey } else { '' }
+            if ($srcKey -and -not $srcPath) {
+                Send-Json -Context $req -Code 400 -Value @{ error = "unknown source: $srcKey" }
+                return
+            }
+            Send-Json -Context $req -Value (Get-SkillBridgeStatus -ConfigPath $ConfigPath -SourcePath $srcPath)
             return
         }
         '^/api/skills$' {
             # Fetched on demand only: it reads every SKILL.md and walks every
             # skill folder, which is far more work than the 15-second poll pays.
-            Send-Json -Context $req -Value (Get-SkillBridgeSkills -ConfigPath $ConfigPath)
+            $srcKey = Get-QueryParam -Query $req.query -Key 'source'
+            $srcPath = if ($srcKey) { Resolve-SkillBridgeSourcePath -ConfigPath $ConfigPath -SourceKey $srcKey } else { '' }
+            if ($srcKey -and -not $srcPath) {
+                Send-Json -Context $req -Code 400 -Value @{ error = "unknown source: $srcKey" }
+                return
+            }
+            Send-Json -Context $req -Value (Get-SkillBridgeSkills -ConfigPath $ConfigPath -SourcePath $srcPath)
+            return
+        }
+        '^/api/skill-detail$' {
+            $name = Get-QueryParam -Query $req.query -Key 'name'
+            if (-not $name) {
+                Send-Json -Context $req -Code 400 -Value @{ error = 'missing "name" query parameter' }
+                return
+            }
+            $srcKey = Get-QueryParam -Query $req.query -Key 'source'
+            $srcPath = if ($srcKey) { Resolve-SkillBridgeSourcePath -ConfigPath $ConfigPath -SourceKey $srcKey } else { '' }
+            if ($srcKey -and -not $srcPath) {
+                Send-Json -Context $req -Code 400 -Value @{ error = "unknown source: $srcKey" }
+                return
+            }
+            Send-Json -Context $req -Value (Get-SkillBridgeSkillDetail -Name $name -ConfigPath $ConfigPath -SourcePath $srcPath)
             return
         }
         '^/api/log$' {
@@ -452,6 +494,68 @@ function Handle-Request {
             $result = Invoke-Sync
             Write-ServerLine ("sync finished: exit={0}" -f $result.exit_code) $(if ($result.ok) { 'Green' } else { 'Red' })
             Send-Json -Context $req -Value $result
+            return
+        }
+        '^/api/sync-selected$' {
+            if ($req.method -ne 'POST') {
+                Send-Json -Context $req -Code 405 -Value @{ error = 'POST only' }
+                return
+            }
+            $names = Read-JsonStringArrayField -Body $req.body -Field 'names'
+            $targets = Read-JsonStringArrayField -Body $req.body -Field 'targets'
+            $srcKey = Read-JsonField -Body $req.body -Field 'source_id'
+            $srcPath = if ($srcKey) { Resolve-SkillBridgeSourcePath -ConfigPath $ConfigPath -SourceKey $srcKey } else { '' }
+            if ($srcKey -and -not $srcPath) {
+                Send-Json -Context $req -Code 400 -Value @{ error = "unknown source: $srcKey" }
+                return
+            }
+            if ($null -eq $names -or $null -eq $targets) {
+                Send-Json -Context $req -Code 400 -Value @{ error = 'send JSON with non-empty "names" and "targets" arrays' }
+                return
+            }
+            Write-ServerLine ("selective sync requested: {0} skills -> {1} targets" -f $names.Count, $targets.Count) 'Cyan'
+            $result = Invoke-SkillBridgeSelectiveSync -Names $names -Targets $targets -ConfigPath $ConfigPath -SourcePath $srcPath
+            Write-ServerLine ("selective sync finished: created={0} updated={1} skipped={2} failed={3}" -f $result.created, $result.updated, $result.skipped, $result.failed) $(if ($result.ok) { 'Green' } else { 'Red' })
+            Send-Json -Context $req -Value $result
+            return
+        }
+        '^/api/sources/switch$' {
+            if ($req.method -ne 'POST') {
+                Send-Json -Context $req -Code 405 -Value @{ error = 'POST only' }
+                return
+            }
+            $id = Read-JsonField -Body $req.body -Field 'id'
+            if (-not $id) {
+                Send-Json -Context $req -Code 400 -Value @{ error = 'send JSON with an "id" field' }
+                return
+            }
+            Write-ServerLine "source switch requested: $id" 'Cyan'
+            Send-Json -Context $req -Value (Set-SkillBridgeActiveSource -SourceId $id -ConfigPath $ConfigPath)
+            return
+        }
+        '^/api/sources/add$' {
+            if ($req.method -ne 'POST') {
+                Send-Json -Context $req -Code 405 -Value @{ error = 'POST only' }
+                return
+            }
+            $name = Read-JsonField -Body $req.body -Field 'name'
+            $path = Read-JsonField -Body $req.body -Field 'path'
+            Write-ServerLine "source add requested: $name" 'Cyan'
+            Send-Json -Context $req -Value (Add-SkillBridgeSource -Name $name -Path $path -ConfigPath $ConfigPath)
+            return
+        }
+        '^/api/sources/remove$' {
+            if ($req.method -ne 'POST') {
+                Send-Json -Context $req -Code 405 -Value @{ error = 'POST only' }
+                return
+            }
+            $id = Read-JsonField -Body $req.body -Field 'id'
+            if (-not $id) {
+                Send-Json -Context $req -Code 400 -Value @{ error = 'send JSON with an "id" field' }
+                return
+            }
+            Write-ServerLine "source remove requested: $id" 'Yellow'
+            Send-Json -Context $req -Value (Remove-SkillBridgeSource -SourceId $id -ConfigPath $ConfigPath)
             return
         }
         '^/api/db-check$' {
@@ -505,8 +609,14 @@ function Handle-Request {
                 Send-Json -Context $req -Code 400 -Value @{ error = 'send JSON with a "name" field' }
                 return
             }
+            $srcKey = Read-JsonField -Body $req.body -Field 'source_id'
+            $srcPath = if ($srcKey) { Resolve-SkillBridgeSourcePath -ConfigPath $ConfigPath -SourceKey $srcKey } else { '' }
+            if ($srcKey -and -not $srcPath) {
+                Send-Json -Context $req -Code 400 -Value @{ error = "unknown source: $srcKey" }
+                return
+            }
             Write-ServerLine "delete requested: $name" 'Yellow'
-            $result = Remove-SkillBridgeSkill -Name $name -ConfigPath $ConfigPath
+            $result = Remove-SkillBridgeSkill -Name $name -ConfigPath $ConfigPath -SourcePath $srcPath
             if ($result.ok) {
                 Write-ServerLine ("deleted {0}: {1} files, {2:N0} bytes" -f $result.name, $result.files, $result.size) 'Green'
             } else {
@@ -530,6 +640,12 @@ function Handle-Request {
                 Send-Json -Context $req -Code 400 -Value @{ error = 'send JSON with a non-empty "names" array' }
                 return
             }
+            $srcKey = Read-JsonField -Body $req.body -Field 'source_id'
+            $srcPath = if ($srcKey) { Resolve-SkillBridgeSourcePath -ConfigPath $ConfigPath -SourceKey $srcKey } else { '' }
+            if ($srcKey -and -not $srcPath) {
+                Send-Json -Context $req -Code 400 -Value @{ error = "unknown source: $srcKey" }
+                return
+            }
             # The names are capped in the log line on purpose. Whoever reads this
             # log wants to know what was asked for, not to receive a kilobyte
             # list - and a caller that sends 201 names would otherwise produce a
@@ -538,7 +654,7 @@ function Handle-Request {
             $shown = @($names | Select-Object -First 6) -join ', '
             if (@($names).Count -gt 6) { $shown = "$shown, … and $( @($names).Count - 6 ) more" }
             Write-ServerLine ("delete requested: {0} skills ({1})" -f @($names).Count, $shown) 'Yellow'
-            $result = Remove-SkillBridgeSkills -Names $names -ConfigPath $ConfigPath
+            $result = Remove-SkillBridgeSkills -Names $names -ConfigPath $ConfigPath -SourcePath $srcPath
             if ($result.ok) {
                 Write-ServerLine ("deleted {0} skills: {1} files, {2:N0} bytes" -f
                     $result.deleted.Count, $result.files, $result.size) 'Green'
@@ -562,8 +678,14 @@ function Handle-Request {
                 Send-Json -Context $req -Code 400 -Value @{ error = 'send JSON with a base64 "data" field' }
                 return
             }
+            $srcKey = Read-JsonField -Body $req.body -Field 'source_id'
+            $srcPath = if ($srcKey) { Resolve-SkillBridgeSourcePath -ConfigPath $ConfigPath -SourceKey $srcKey } else { '' }
+            if ($srcKey -and -not $srcPath) {
+                Send-Json -Context $req -Code 400 -Value @{ error = "unknown source: $srcKey" }
+                return
+            }
             Write-ServerLine ("import requested: {0:N1} KB of package" -f ($bytes.Length / 1KB)) 'Cyan'
-            $result = Import-SkillBridgeSkillZip -Bytes $bytes -ConfigPath $ConfigPath
+            $result = Import-SkillBridgeSkillZip -Bytes $bytes -ConfigPath $ConfigPath -SourcePath $srcPath
             if ($result.ok) {
                 Write-ServerLine ("imported: " + (($result.added) -join ', ')) 'Green'
             } else {

@@ -60,111 +60,131 @@
      introduce. */
   :root {
     color-scheme: dark;
-    --background:              #0a0a0a;
-    --foreground:              #fafafa;
-    --card:                    #171717;
-    --card-foreground:         #fafafa;
-    --popover:                 #171717;
-    --popover-foreground:      #fafafa;
-    --primary:                 #2dd4bf;
-    --primary-foreground:      #052e2b;
-    --primary-soft:            rgba(45, 212, 191, .12);
-    --secondary:               #262626;
-    --secondary-foreground:    #fafafa;
-    --muted:                   #262626;
-    --muted-foreground:        #a1a1a1;
-    --accent:                  #262626;
-    --accent-foreground:       #fafafa;
-    --destructive:             #ff6467;
-    --destructive-foreground:  #170606;
-    --destructive-text:        #fca5a5;
-    --destructive-soft:        rgba(255, 100, 103, .13);
-    --destructive-line:        rgba(255, 100, 103, .38);
-    --ok:                      #34d399;
-    --ok-text:                 #6ee7b7;
-    --ok-soft:                 rgba(52, 211, 153, .12);
-    --ok-line:                 rgba(52, 211, 153, .32);
-    --warning:                 #fbbf24;
-    --warning-text:            #fcd34d;
-    --warning-soft:            rgba(251, 191, 36, .12);
-    --warning-line:            rgba(251, 191, 36, .32);
-    --info:                    #60a5fa;
-    --info-text:               #bfdbfe;
-    --info-soft:               rgba(96, 165, 250, .12);
-    --info-line:               rgba(96, 165, 250, .32);
-    --border:                  rgba(255, 255, 255, .10);
-    --border-strong:           rgba(255, 255, 255, .18);
-    --input:                   rgba(255, 255, 255, .15);
-    --ring:                    rgba(45, 212, 191, .38);
-    --ring-strong:             #2dd4bf;
-    --hover:                   rgba(255, 255, 255, .05);
-    --selected:                rgba(45, 212, 191, .10);
-    --selected-line:           #2dd4bf;
-    --sidebar:                 #171717;
-    --sidebar-foreground:      #a1a1a1;
-    --sidebar-accent:          #262626;
-    --sidebar-accent-foreground: #fafafa;
+    --color-deepest:           #1c1c1e;
+    --color-mid:               #2c2c2e;
+    --color-light-grey:        #3a3a3c;
+    --color-system-blue:       #0a84ff;
+    --color-system-green:      #30d158;
+    --color-system-orange:     #ff9f0a;
+    --color-system-red:        #ff453a;
+    --background:              #1c1c1e;
+    --foreground:              rgba(255, 255, 255, .92);
+    --card:                    #2c2c2e;
+    --card-foreground:         rgba(255, 255, 255, .92);
+    --popover:                 #2c2c2e;
+    --popover-foreground:      rgba(255, 255, 255, .92);
+    --primary:                 #0a84ff;
+    --primary-fill:            #0067dc;
+    --primary-fill-hover:      #0074f0;
+    --primary-foreground:      #ffffff;
+    --primary-soft:            rgba(10, 132, 255, .18);
+    --secondary:               #3a3a3c;
+    --secondary-foreground:    rgba(255, 255, 255, .94);
+    --muted:                   rgba(255, 255, 255, .07);
+    --muted-foreground:        rgba(255, 255, 255, .70);
+    --accent:                  rgba(255, 255, 255, .10);
+    --accent-foreground:       rgba(255, 255, 255, .95);
+    --destructive:             #ff453a;
+    --destructive-fill:        #d92d20;
+    --destructive-fill-hover:  #e6392c;
+    --destructive-foreground:  #ffffff;
+    --destructive-text:        #ff7b72;
+    --destructive-soft:        rgba(255, 69, 58, .16);
+    --destructive-line:        rgba(255, 69, 58, .42);
+    --ok:                      #30d158;
+    --ok-text:                 #30d158;
+    --ok-soft:                 rgba(48, 209, 88, .14);
+    --ok-line:                 rgba(48, 209, 88, .34);
+    --warning:                 #ff9f0a;
+    --warning-text:            #ffb340;
+    --warning-soft:            rgba(255, 159, 10, .14);
+    --warning-line:            rgba(255, 159, 10, .34);
+    --info:                    #0a84ff;
+    --info-text:               #409cff;
+    --info-soft:               rgba(10, 132, 255, .15);
+    --info-line:               rgba(10, 132, 255, .36);
+    --border:                  rgba(255, 255, 255, .08);
+    --border-strong:           rgba(255, 255, 255, .12);
+    --input:                   rgba(255, 255, 255, .12);
+    --ring:                    rgba(10, 132, 255, .38);
+    --ring-strong:             #0a84ff;
+    --hover:                   rgba(255, 255, 255, .06);
+    --selected:                rgba(10, 132, 255, .18);
+    --selected-line:           #0a84ff;
+    --sidebar:                 rgba(28, 28, 30, .80);
+    --sidebar-foreground:      rgba(255, 255, 255, .72);
+    --sidebar-accent:          rgba(255, 255, 255, .08);
+    --sidebar-accent-foreground: rgba(255, 255, 255, .95);
     --sidebar-border:          rgba(255, 255, 255, .10);
-    --topbar-bg:               rgba(10, 10, 10, .82);
-    --code-bg:                 #0f0f0f;
-    --check:                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23021210' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
-    --dash:                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23021210' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, .45);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px rgba(0, 0, 0, .2);
-    --shadow-lg: 0 12px 32px -12px rgba(0, 0, 0, .7), 0 2px 8px rgba(0, 0, 0, .4);
+    --topbar-bg:               #3a3a3c;
+    --code-bg:                 #1c1c1e;
+    --check:                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
+    --dash:                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, .35);
+    --shadow-sm: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 8px 24px rgba(0, 0, 0, .32);
+    --shadow-lg: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 20px 48px rgba(0, 0, 0, .50);
   }
-  /* Light theme. Same names, different values: a card is white here and near
-     black there, and every accent that was a pale tint on dark becomes a dark
-     tone on white so the contrast survives the swap. */
+  /* Light theme. Same names, different values. */
   html[data-theme="light"] {
     color-scheme: light;
-    --background:              #fafafa;
-    --foreground:              #0a0a0a;
+    --color-deepest:           #f2f2f7;
+    --color-mid:               #ffffff;
+    --color-light-grey:        #e5e5ea;
+    --color-system-blue:       #007aff;
+    --color-system-green:      #28cd41;
+    --color-system-orange:     #ff9500;
+    --color-system-red:        #ff3b30;
+    --background:              #f2f2f7;
+    --foreground:              #1c1c1e;
     --card:                    #ffffff;
-    --card-foreground:         #0a0a0a;
+    --card-foreground:         #1c1c1e;
     --popover:                 #ffffff;
-    --popover-foreground:      #0a0a0a;
-    --primary:                 #0d9488;
+    --popover-foreground:      #1c1c1e;
+    --primary:                 #007aff;
+    --primary-fill:            #0062d1;
+    --primary-fill-hover:      #0054b4;
     --primary-foreground:      #ffffff;
-    --primary-soft:            rgba(13, 148, 136, .09);
-    --secondary:               #f5f5f5;
-    --secondary-foreground:    #171717;
-    --muted:                   #f5f5f5;
-    --muted-foreground:        #737373;
-    --accent:                  #f5f5f5;
-    --accent-foreground:       #171717;
-    --destructive:             #e7000b;
+    --primary-soft:            rgba(0, 122, 255, .12);
+    --secondary:               #e5e5ea;
+    --secondary-foreground:    #1c1c1e;
+    --muted:                   rgba(60, 60, 67, .07);
+    --muted-foreground:        rgba(28, 28, 30, .68);
+    --accent:                  rgba(60, 60, 67, .10);
+    --accent-foreground:       #1c1c1e;
+    --destructive:             #ff3b30;
+    --destructive-fill:        #c81e1e;
+    --destructive-fill-hover:  #b91c1c;
     --destructive-foreground:  #ffffff;
-    --destructive-text:        #b42318;
-    --destructive-soft:        rgba(231, 0, 11, .06);
-    --destructive-line:        rgba(231, 0, 11, .30);
-    --ok:                      #059669;
-    --ok-text:                 #047857;
-    --ok-soft:                 rgba(5, 150, 105, .07);
-    --ok-line:                 rgba(5, 150, 105, .28);
-    --warning:                 #b45309;
-    --warning-text:            #92400e;
-    --warning-soft:            rgba(180, 83, 9, .08);
-    --warning-line:            rgba(180, 83, 9, .28);
-    --info:                    #2563eb;
-    --info-text:               #1d4ed8;
-    --info-soft:               rgba(37, 99, 235, .07);
-    --info-line:               rgba(37, 99, 235, .28);
-    --border:                  #e5e5e5;
-    --border-strong:           #d4d4d4;
-    --input:                   #d4d4d4;
-    --ring:                    rgba(13, 148, 136, .30);
-    --ring-strong:             #0d9488;
-    --hover:                   rgba(15, 23, 42, .04);
-    --selected:                rgba(13, 148, 136, .08);
-    --selected-line:           #0d9488;
-    --sidebar:                 #ffffff;
-    --sidebar-foreground:      #737373;
-    --sidebar-accent:          #f5f5f5;
-    --sidebar-accent-foreground: #0a0a0a;
-    --sidebar-border:          #e5e5e5;
-    --topbar-bg:               rgba(250, 250, 250, .85);
-    --code-bg:                 #f7f7f7;
+    --destructive-text:        #b91c1c;
+    --destructive-soft:        rgba(255, 59, 48, .10);
+    --destructive-line:        rgba(255, 59, 48, .34);
+    --ok:                      #248a3d;
+    --ok-text:                 #1e7e34;
+    --ok-soft:                 rgba(40, 205, 65, .12);
+    --ok-line:                 rgba(40, 205, 65, .32);
+    --warning:                 #c93400;
+    --warning-text:            #b25000;
+    --warning-soft:            rgba(255, 149, 0, .12);
+    --warning-line:            rgba(255, 149, 0, .32);
+    --info:                    #007aff;
+    --info-text:               #0062cc;
+    --info-soft:               rgba(0, 122, 255, .10);
+    --info-line:               rgba(0, 122, 255, .28);
+    --border:                  rgba(60, 60, 67, .12);
+    --border-strong:           rgba(60, 60, 67, .20);
+    --input:                   rgba(60, 60, 67, .18);
+    --ring:                    rgba(0, 122, 255, .28);
+    --ring-strong:             #007aff;
+    --hover:                   rgba(60, 60, 67, .05);
+    --selected:                rgba(0, 122, 255, .12);
+    --selected-line:           #007aff;
+    --sidebar:                 rgba(242, 242, 247, .82);
+    --sidebar-foreground:      rgba(60, 60, 67, .75);
+    --sidebar-accent:          rgba(60, 60, 67, .08);
+    --sidebar-accent-foreground: #1c1c1e;
+    --sidebar-border:          rgba(60, 60, 67, .12);
+    --topbar-bg:               rgba(242, 242, 247, .88);
+    --code-bg:                 #f2f2f7;
     --check:                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
     --dash:                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
     --shadow-xs: 0 1px 2px rgba(16, 24, 40, .06);
@@ -172,20 +192,15 @@
     --shadow-lg: 0 12px 32px -12px rgba(16, 24, 40, .20), 0 2px 8px rgba(16, 24, 40, .08);
   }
 
-  /* The radius scale, as shadcn derives it: one number, and every other value
-     a calc() away from it, so widening the page's roundness is a one-line
-     change instead of a find-and-replace. Not in a theme block because it is
-     not a colour — the light theme is allowed to disagree about paint only. */
   :root {
-    --font-sans: 'Inter var', Inter, 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB',
-                 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono var', 'Cascadia Mono', 'JetBrains Mono', Consolas,
-                 'Liberation Mono', 'Courier New', monospace;
-    --radius:    10px;                          /* 0.625rem */
-    --radius-sm: calc(var(--radius) - 4px);     /* 6px  — chips, small controls */
-    --radius-md: calc(var(--radius) - 2px);     /* 8px  — buttons, inputs */
-    --radius-lg: var(--radius);                 /* 10px — toasts, drop zone */
-    --radius-xl: calc(var(--radius) + 4px);     /* 14px — cards */
+    --font-serif: 'Georgia', 'New York', 'Times New Roman', serif;
+    --font-sans: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter var', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, 'JetBrains Mono var', Consolas, monospace;
+    --radius:    10px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
     --radius-pill: 999px;
   }
 
@@ -252,35 +267,32 @@
      destructive ones — because a variant nothing asks for is dead weight. The
      sm size is its sm (h-8, 32 px); the default is 36. */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 36px; padding: 0 16px; border-radius: var(--radius-md);
-    border: 1px solid var(--input); background: var(--card); color: var(--foreground);
-    font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 30px; padding: 0 14px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--card); color: var(--foreground);
+    font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
     -webkit-user-select: none; user-select: none; flex: none;
-    transition: background-color .16s ease, color .16s ease, border-color .16s ease,
-                box-shadow .16s ease, transform .1s ease;
+    transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
   }
   .btn:hover { background: var(--accent); color: var(--accent-foreground); }
-  .btn:active { transform: scale(.98); }
-  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .btn:active { background: var(--muted); }
+  .btn:disabled { background: rgba(255,255,255,.12); color: rgba(255,255,255,.52); border-color: transparent; cursor: not-allowed; }
+  html[data-theme="light"] .btn:disabled { background: rgba(60,60,67,.10); color: rgba(28,28,30,.46); }
   .btn:focus-visible { box-shadow: 0 0 0 3px var(--ring); border-color: var(--ring-strong); }
-  /* default (filled): the primary action, teal, dark text on it. */
-  .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
-  .btn.primary:hover { background: var(--primary); color: var(--primary-foreground); filter: brightness(1.08); }
+  .btn.primary { background: var(--primary-fill); border-color: transparent; color: var(--primary-foreground); }
+  .btn.primary:hover { background: var(--primary-fill-hover); color: var(--primary-foreground); }
+  .btn.primary:active { background: var(--primary-fill); }
+  html[data-theme="light"] .btn.primary:hover { background: var(--primary-fill-hover); }
   .btn.ghost { border-color: transparent; background: transparent; color: var(--muted-foreground); }
   .btn.ghost:hover { background: var(--accent); color: var(--accent-foreground); }
-  /* destructive-outline, for the one dangerous action in the sidebar: the same
-     red, without the solid block — it reads as "available but consequential". */
   .btn.danger { border-color: transparent; background: transparent; color: var(--destructive-text); }
   .btn.danger:hover { background: var(--destructive-soft); color: var(--destructive-text); border-color: var(--destructive-line); }
   .btn.danger:focus-visible { box-shadow: 0 0 0 3px var(--destructive-soft); border-color: var(--destructive-line); }
-  /* destructive (solid), for the button that actually deletes. */
-  .btn.destructive { background: var(--destructive); border-color: var(--destructive); color: var(--destructive-foreground); }
-  .btn.destructive:hover { background: var(--destructive); color: var(--destructive-foreground); filter: brightness(1.08); }
-  .btn.destructive:focus-visible { box-shadow: 0 0 0 3px var(--destructive-soft); border-color: var(--destructive); }
-  .btn.sm { height: 32px; padding: 0 12px; font-size: 13px; gap: 6px; }
-  .btn.icon { width: 36px; padding: 0; }
-  .btn.icon.sm { width: 32px; }
+  .btn.destructive { background: var(--destructive-fill); border-color: transparent; color: var(--destructive-foreground); }
+  .btn.destructive:hover { background: var(--destructive-fill-hover); color: var(--destructive-foreground); }
+  .btn.sm { height: 26px; padding: 0 10px; font-size: 12px; gap: 5px; }
+  .btn.icon { width: 30px; padding: 0; }
+  .btn.icon.sm { width: 26px; }
   /* Every icon inside a button is 16 px, and a button whose only content is an
      icon still carries title + aria-label. */
   .btn svg.li { width: 16px; height: 16px; }
@@ -297,44 +309,41 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ================================================================ layout */
-  .app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
-  /* shadcn's sidebar: its own surface, its own border colour, and a menu button
-     that is 32 px tall with an 8 px radius — deliberately smaller than the
-     buttons in the content, because a nav item is chosen and then ignored while
-     a button is pressed and then committed. */
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
   .sidebar {
     position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
     border-right: 1px solid var(--sidebar-border); background: var(--sidebar);
-    padding: 16px 12px 12px;
+    backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+    padding: 12px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; }
   .brand-mark {
-    width: 32px; height: 32px; border-radius: var(--radius-lg); flex: none; display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 6px; flex: none; display: grid; place-items: center;
     background: var(--primary); color: var(--primary-foreground);
-    box-shadow: var(--shadow-xs);
   }
-  .brand-name { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
-  .brand-sub { color: var(--muted-foreground); font-size: 12px; margin-top: 1px; }
+  .brand-name { font-family: var(--font-serif); font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .brand-sub { color: var(--muted-foreground); font-size: 11px; margin-top: 1px; }
 
   .nav { display: flex; flex-direction: column; gap: 2px; }
   .nav-item {
-    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px;
-    padding: 6px 8px; border: 0; border-radius: var(--radius-md); cursor: pointer;
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px;
+    padding: 0 12px; border: 0; border-radius: 6px; cursor: pointer;
     background: transparent; color: var(--sidebar-foreground);
-    font: inherit; font-size: 14px; font-weight: 500; text-align: left;
-    transition: background-color .14s ease, color .14s ease;
+    font: inherit; font-size: 13px; font-weight: 500; text-align: left;
+    transition: background-color 200ms ease-out, color 200ms ease-out;
   }
   .nav-item:hover { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
-  .nav-item[aria-selected="true"] { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); font-weight: 600; }
+  .nav-item[aria-selected="true"] { background: var(--selected); color: var(--sidebar-accent-foreground); font-weight: 600; }
   .nav-item:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
-  .nav-item .nav-ic { color: var(--muted-foreground); display: grid; place-items: center; transition: color .14s ease; }
-  .nav-item[aria-selected="true"] .nav-ic, .nav-item:hover .nav-ic { color: currentColor; }
+  .nav-item .nav-ic { color: var(--muted-foreground); display: grid; place-items: center; transition: color 200ms ease-out; }
+  .nav-item[aria-selected="true"] .nav-ic { color: var(--primary); }
+  .nav-item:hover .nav-ic { color: currentColor; }
   .nav-item svg.li { width: 16px; height: 16px; }
   .nav-n {
-    margin-left: auto; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+    margin-left: auto; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
     padding: 1px 8px; border-radius: var(--radius-pill); background: var(--muted); color: var(--muted-foreground);
   }
-  .nav-item[aria-selected="true"] .nav-n { background: var(--primary); color: var(--primary-foreground); }
+  .nav-item[aria-selected="true"] .nav-n { background: var(--primary-fill); color: var(--primary-foreground); }
 
   .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
   /* The source folder is the one fact every action on this page depends on, so
@@ -369,15 +378,19 @@
      the rows passing under it are only blurred, not hidden. */
   .topbar {
     position: sticky; top: 0; z-index: 30;
-    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    min-height: 60px; padding: 10px 24px; background: var(--topbar-bg);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto; align-items: center; gap: 12px;
+    min-height: 52px; padding: 8px 20px; background: var(--topbar-bg);
+    border-bottom: 1px solid var(--sidebar-border);
   }
-  .topbar-title { font-size: 18px; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
-  .topbar-sub { color: var(--muted-foreground); font-size: 12px; margin-top: 2px; }
-  .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .traffic-lights { display: inline-flex; align-items: center; gap: 8px; }
+  .tl-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .tl-dot.r { background: #ff5f57; }
+  .tl-dot.y { background: #febc2e; }
+  .tl-dot.g { background: #28c840; }
+  .topbar-center { text-align: center; min-width: 0; }
+  .topbar-title { font-family: var(--font-serif); font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+  .topbar-sub { color: var(--muted-foreground); font-size: 11px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   /* A status pill is a Badge with a dot: rounded-full, 12 px, medium. */
   .pill {
     display: inline-flex; align-items: center; gap: 8px;
@@ -392,22 +405,16 @@
   .pill.info { color: var(--info-text); border-color: var(--info-line); background: var(--info-soft); }
   .pill.warn .dot, .pill.fail .dot { animation: pulse 1.7s ease-in-out infinite; }
   @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.8); } }
-  .content { width: 100%; max-width: 1400px; padding: 24px 24px 56px; }
+  .content { width: 100%; max-width: 1280px; padding: 20px 24px 56px; }
   .view[hidden] { display: none; }
 
-  /* ================================================================== card
-     shadcn's Card: rounded-xl, one border, the card surface, a shadow that is
-     only there to lift it off the background — never a glow. */
   .card {
     background: var(--card); color: var(--card-foreground);
-    border: 1px solid var(--border); border-radius: var(--radius-xl);
+    border: 1px solid var(--border); border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
   }
-  /* A section title is a CardTitle, not a shout: 14 px, semibold, no uppercase
-     tracking. The old all-caps eyebrow made six sections look like six
-     different tools. */
-  .section-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 24px 2px 12px; }
-  .section-head h2 { font-size: 14px; font-weight: 600; color: var(--foreground); }
+  .section-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 28px 2px 12px; }
+  .section-head h2 { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--foreground); }
   .section-head .hint { font-size: 12px; color: var(--muted-foreground); }
 
   /* ================================================================== hero */
@@ -416,7 +423,7 @@
   .hero-eyebrow { font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
   .hero-state {
     display: flex; align-items: center; gap: 12px; margin-top: 8px;
-    font-size: 30px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15;
+    font-family: var(--font-serif); font-size: 28px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15;
   }
   .hero-state .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--muted-foreground); }
   .hero-state.ok .dot   { background: var(--ok);   box-shadow: 0 0 0 4px var(--ok-soft); }
@@ -506,7 +513,7 @@
     font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground);
     margin-top: 8px; word-break: break-all; line-height: 1.45;
   }
-  .bar { height: 4px; border-radius: 99px; background: var(--muted); margin-top: 12px; overflow: hidden; }
+  .bar { height: 4px; border-radius: 99px; background: var(--border-strong); margin-top: 12px; overflow: hidden; }
   .bar > i {
     display: block; height: 100%; border-radius: 99px;
     background: var(--primary);
@@ -655,7 +662,7 @@
   .skills-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 20px 20px 0; }
   .skills-top h2 { font-size: 14px; font-weight: 600; }
   .skills-top .sub { color: var(--muted-foreground); font-size: 12px; margin-top: 2px; }
-  .skills-top-actions { margin-left: auto; display: flex; gap: 8px; }
+  .skills-top-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .skill-cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px 0; }
   .cat-chip {
     display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
@@ -667,10 +674,10 @@
   .cat-chip:hover { background: var(--accent); color: var(--accent-foreground); }
   /* The active category is the one filled control in the filter row: neutral
      pills everywhere else, so the eye finds the filter that is on. */
-  .cat-chip[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+  .cat-chip[aria-pressed="true"] { border-color: var(--primary-fill); background: var(--primary-fill); color: var(--primary-foreground); }
   .cat-chip:focus-visible { box-shadow: 0 0 0 3px var(--ring); border-color: var(--primary); }
   .cat-chip .n { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
-  .cat-chip[aria-pressed="true"] .n { color: var(--primary-foreground); opacity: .75; }
+  .cat-chip[aria-pressed="true"] .n { color: rgba(255, 255, 255, .94); }
   .skills-tools {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     padding: 12px 20px; border-bottom: 1px solid var(--border);
@@ -775,7 +782,7 @@
   }
   .cell-intro.src { color: var(--muted-foreground); }
   .cell-cov { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .cov-bar { flex: 1; height: 4px; border-radius: 99px; background: var(--muted); overflow: hidden; }
+  .cov-bar { flex: 1; height: 4px; border-radius: 99px; background: var(--border-strong); overflow: hidden; }
   .cov-bar > i { display: block; height: 100%; border-radius: 99px; background: var(--primary); }
   .cov-bar.partial > i { background: var(--warning); }
   .cov-num { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); flex: none; }
@@ -841,7 +848,7 @@
   .skills-selbar[hidden] { display: none; }
   .sel-count {
     display: inline-flex; align-items: center; height: 24px; padding: 0 10px;
-    border-radius: var(--radius-pill); background: var(--primary); color: var(--primary-foreground);
+    border-radius: var(--radius-pill); background: var(--primary-fill); color: var(--primary-foreground);
     font-weight: 600; font-variant-numeric: tabular-nums; font-size: 12px;
   }
   .sel-total { color: var(--muted-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -881,7 +888,9 @@
     font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground);
     word-break: break-all; margin-bottom: 12px;
   }
-  .skill-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .skill-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .skill-col { min-width: 0; }
+  .skill-col .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
   .skill-cols h4 {
     margin: 0 0 8px; font-size: 12px; color: var(--muted-foreground); font-weight: 500;
   }
@@ -937,16 +946,17 @@
   html[data-theme="light"] .overlay { background: rgba(23, 23, 23, .38); }
   .overlay[hidden] { display: none; }
   .dialog {
-    position: relative; width: 100%; max-width: 512px;
+    position: relative; width: 100%; max-width: 520px;
     max-height: calc(100vh - 32px); overflow: auto;
     background: var(--popover); color: var(--popover-foreground);
-    border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
     padding: 24px;
   }
-  .dialog.wide { max-width: 576px; }
+  .dialog.wide { max-width: 680px; }
+  .dialog.xl   { max-width: 860px; }
   .dialog-head { display: flex; align-items: flex-start; gap: 12px; padding-right: 32px; }
-  .dialog-head h2 { font-size: 18px; font-weight: 600; letter-spacing: -.025em; line-height: 1.3; }
+  .dialog-head h2 { font-family: var(--font-serif); font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
   .dialog-head .sub { color: var(--muted-foreground); font-size: 13px; margin-top: 4px; }
   /* The close button floats in the corner, 24 px, 70 % opacity until hovered —
      present, never competing with the body copy. */
@@ -1070,8 +1080,200 @@
   .toast.warn .life { color: var(--warning); }
   .toast.fail .life { color: var(--destructive); }
 
+  /* =================================================== macOS segmented / cards */
+  .seg {
+    display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 2px;
+    border-radius: 8px; background: var(--muted); border: 1px solid var(--border);
+  }
+  .seg-btn {
+    display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px;
+    border: 0; border-radius: 6px; background: transparent; color: var(--muted-foreground);
+    font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+  }
+  .seg-btn:hover { color: var(--foreground); }
+  .seg-btn[aria-pressed="true"] {
+    background: var(--secondary); color: var(--foreground);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset;
+  }
+  .seg-btn svg.li { width: 13px; height: 13px; }
+
+  .src-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px 20px 0;
+  }
+  .src-bar-label { font-size: 11px; font-weight: 500; color: var(--muted-foreground); letter-spacing: .02em; text-transform: uppercase; }
+  .src-pill {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+    border-radius: var(--radius-pill); border: 1px solid var(--border);
+    background: transparent; color: var(--muted-foreground);
+    font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .src-pill:hover { background: var(--accent); color: var(--foreground); }
+  .src-pill[aria-pressed="true"] { background: var(--selected); border-color: var(--primary); color: var(--foreground); }
+  .src-pill .n { font-family: var(--font-mono); font-size: 11px; opacity: .75; }
+  .src-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+  .src-pill.missing .dot { background: var(--destructive); }
+
+  .skill-subcats {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 8px 20px 0;
+  }
+  .skill-subcats[hidden] { display: none; }
+  .subcat-chip {
+    display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px;
+    border-radius: 6px; border: 1px solid var(--border);
+    background: var(--muted); color: var(--muted-foreground);
+    font: inherit; font-size: 11px; font-weight: 500; cursor: pointer;
+    transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .subcat-chip:hover { background: var(--accent); color: var(--foreground); }
+  .subcat-chip[aria-pressed="true"] { background: var(--selected); border-color: var(--primary); color: var(--foreground); }
+  .subcat-chip .n { font-family: var(--font-mono); opacity: .75; }
+
+  .skills-cards-wrap { padding: 16px 20px 20px; }
+  .skills-cards-wrap[hidden] { display: none; }
+  .skills-table[hidden] { display: none; }
+  .card-group { margin-bottom: 24px; }
+  .card-group:last-child { margin-bottom: 0; }
+  .card-group-head {
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 12px;
+    border-radius: 6px; background: var(--muted); border: 1px solid var(--border);
+    cursor: pointer; transition: background-color 200ms ease-out;
+  }
+  .card-group-head:hover { background: var(--accent); }
+  .card-group.collapsed .skill-card-grid { display: none; }
+  .card-group.collapsed .skill-caret { transform: rotate(-90deg); }
+  .skill-card-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(276px, 1fr));
+    gap: 12px; align-items: stretch;
+  }
+  .skill-card {
+    display: flex; flex-direction: column; gap: 10px; padding: 16px;
+    border-radius: var(--radius); border: 1px solid var(--border-strong);
+    background: var(--background); cursor: pointer;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+  html[data-theme="light"] .skill-card { background: #f8f8fb; }
+  .skill-card:hover { background: var(--secondary); border-color: var(--primary); }
+  html[data-theme="light"] .skill-card:hover { background: #eef3fb; }
+  .skill-card.picked { background: var(--selected); border-color: var(--selected-line); }
+  .sc-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sc-check { display: inline-flex; align-items: center; justify-content: center; padding: 2px; cursor: pointer; }
+  .sc-check input {
+    appearance: none; -webkit-appearance: none; width: 15px; height: 15px; margin: 0;
+    border: 1px solid var(--input); border-radius: 4px; background: var(--card); cursor: pointer;
+    background-repeat: no-repeat; background-position: center; background-size: 12px;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .sc-check input:checked { background-color: var(--primary); border-color: var(--primary); background-image: var(--check); }
+  .sc-name {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--foreground);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0;
+  }
+  .sc-tag {
+    font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: var(--radius-pill);
+    background: var(--muted); border: 1px solid var(--border); color: var(--muted-foreground);
+    white-space: nowrap; flex: none;
+  }
+  .sc-desc {
+    font-size: 13px; line-height: 1.5; color: var(--muted-foreground);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 3.0em;
+  }
+  .sc-desc.has-intro { color: var(--foreground); }
+  .sc-foot {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sc-cov { display: flex; align-items: center; gap: 6px; min-width: 74px; }
+  .sc-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); white-space: nowrap; }
+  .sc-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+  .sc-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    height: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid transparent;
+    background: transparent; color: var(--muted-foreground); font: inherit; font-size: 11px; font-weight: 500;
+    cursor: pointer; transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .sc-btn:hover { background: var(--accent); color: var(--foreground); border-color: var(--border); }
+  .sc-btn.sync:hover { background: var(--primary-soft); color: var(--info-text); border-color: var(--info-line); }
+  .sc-btn.del:hover  { background: var(--destructive-soft); color: var(--destructive-text); border-color: var(--destructive-line); }
+  .sc-btn svg.li { width: 13px; height: 13px; }
+
+  /* Detail modal & selective sync modal */
+  .det-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .det-md-bar { display: flex; align-items: center; gap: 10px; margin: 14px 0 8px; }
+  .det-md-bar h4 { margin: 0; font-size: 12px; color: var(--muted-foreground); font-weight: 600; }
+  .det-md-rich {
+    max-height: 360px; overflow: auto; padding: 16px 18px; border-radius: var(--radius);
+    background: var(--code-bg); border: 1px solid var(--border);
+    font-size: 13px; line-height: 1.65; color: var(--foreground);
+  }
+  .det-md-rich h1, .det-md-rich h2, .det-md-rich h3, .det-md-rich h4 {
+    font-family: var(--font-serif); margin: 14px 0 6px; line-height: 1.3; color: var(--foreground);
+  }
+  .det-md-rich h1:first-child, .det-md-rich h2:first-child { margin-top: 0; }
+  .det-md-rich h1 { font-size: 18px; } .det-md-rich h2 { font-size: 15px; } .det-md-rich h3 { font-size: 14px; }
+  .det-md-rich p { margin: 0 0 8px; }
+  .det-md-rich ul { margin: 0 0 10px; padding-left: 18px; }
+  .det-md-rich li { margin-bottom: 3px; }
+  .det-md-rich pre {
+    margin: 8px 0; padding: 10px 12px; border-radius: 6px; overflow: auto;
+    background: var(--card); border: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+  }
+  .det-md-rich code {
+    font-family: var(--font-mono); font-size: 12px; padding: 1px 5px; border-radius: 4px;
+    background: var(--muted); border: 1px solid var(--border);
+  }
+  .det-md-rich pre code { padding: 0; border: 0; background: none; }
+  .det-md-rich blockquote {
+    margin: 8px 0; padding: 6px 12px; border-left: 2px solid var(--primary);
+    color: var(--muted-foreground); background: var(--muted); border-radius: 0 6px 6px 0;
+  }
+  .det-md {
+    max-height: 360px; overflow: auto; padding: 14px 16px; border-radius: var(--radius);
+    background: var(--code-bg); border: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.65; white-space: pre-wrap; word-break: break-word;
+    color: var(--foreground);
+  }
+  .det-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .target-pick-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px;
+    max-height: 280px; overflow: auto; padding: 2px;
+  }
+  .target-pick {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--muted); cursor: pointer;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .target-pick:hover { background: var(--accent); }
+  .target-pick.on { background: var(--selected); border-color: var(--primary); }
+  .target-pick input {
+    appearance: none; -webkit-appearance: none; width: 15px; height: 15px; margin: 0; flex: none;
+    border: 1px solid var(--input); border-radius: 4px; background: var(--card);
+    background-repeat: no-repeat; background-position: center; background-size: 12px;
+  }
+  .target-pick input:checked { background-color: var(--primary); border-color: var(--primary); background-image: var(--check); }
+  .target-pick-name { font-size: 12px; font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .target-pick-mode { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground); }
+  .src-mgr-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .src-mgr-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--muted);
+  }
+  .src-mgr-row.active { border-color: var(--primary); background: var(--selected); }
+  .src-mgr-info { flex: 1; min-width: 0; }
+  .src-mgr-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .src-mgr-path { font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); word-break: break-all; margin-top: 2px; }
+  .src-form { display: grid; grid-template-columns: 160px 1fr auto; gap: 8px; align-items: center; }
+  @media (max-width: 680px) { .src-form { grid-template-columns: 1fr; } }
+
+  .btn-theme-mobile { display: none; }
   /* ============================================================ responsive */
   @media (max-width: 980px) {
+    .btn-theme-mobile { display: inline-flex; }
     .app { grid-template-columns: 1fr; }
     .sidebar {
       position: static; height: auto; flex-direction: row; align-items: center; flex-wrap: wrap;
@@ -1083,7 +1285,10 @@
     .src-card, .sidebar-foot { display: none; }
     .sidebar-tools { margin-left: auto; }
     .content { padding: 16px 16px 40px; }
-    .topbar { padding: 10px 16px; }
+    .topbar { display: flex; flex-wrap: wrap; padding: 10px 16px; gap: 8px 12px; }
+    .topbar-center { flex: 1 1 auto; text-align: left; }
+    .topbar-title { white-space: nowrap; }
+    .topbar-actions { width: 100%; justify-content: flex-start; }
     .toasts { right: 16px; bottom: 16px; }
     .skills-top { padding: 16px 16px 0; }
     .skill-cats, .skills-tools, .skills-selbar { padding-left: 16px; padding-right: 16px; }
@@ -1138,6 +1343,7 @@
         <div class="v" id="src-v">读取中…</div>
         <div class="row">
           <button type="button" class="btn sm ghost" id="btn-copy-src" title="复制源目录路径">复制路径</button>
+          <button type="button" class="btn sm ghost" id="btn-open-sources" title="切换或添加 Skill 源目录">切换源</button>
           <span class="grow"></span>
           <button type="button" class="btn sm ghost icon" id="btn-theme" title="切换浅色 / 深色主题" aria-label="切换浅色或深色主题"></button>
         </div>
@@ -1152,12 +1358,16 @@
 
   <div class="main">
     <header class="topbar">
-      <div>
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="tl-dot r"></span><span class="tl-dot y"></span><span class="tl-dot g"></span>
+      </div>
+      <div class="topbar-center">
         <h1 class="topbar-title" id="view-title">同步状况</h1>
         <p class="topbar-sub" id="view-sub">config.json 的源目录、每个同步目标的实时状态</p>
       </div>
       <div class="topbar-actions">
         <span class="pill" id="pill-run" hidden><span class="dot"></span><span id="pill-run-text"></span></span>
+        <button type="button" class="btn icon btn-theme-mobile" id="btn-theme-top" title="切换浅色 / 深色主题" aria-label="切换浅色或深色主题"></button>
         <button class="btn" id="btn-refresh" title="重新读取状态"><span class="icon" id="ic-refresh"></span><span class="spin" id="spin-refresh"></span>刷新</button>
         <button class="btn" id="btn-scan" title="扫描本机已安装的 Agent 工具，把新发现的加入同步列表（不会移除任何已有目标）"><span class="icon" id="ic-scan"></span><span class="spin" id="spin-scan"></span>扫描工具</button>
         <button class="btn" id="btn-db" title="对比 CC Switch 数据库与技能文件夹（只报告，不删行）"><span class="icon" id="ic-db"></span><span class="spin" id="spin-db"></span>检查数据库</button>
@@ -1231,7 +1441,7 @@
 
       <!-- ========================================================== skills -->
       <section class="view" id="view-skills" hidden role="tabpanel" aria-labelledby="tab-skills" tabindex="0">
-        <div class="section-head"><h2>技能库</h2><span class="hint">添加与删除都直接作用于 config.json 里的源目录（CC Switch 自己的 skills 目录）</span></div>
+        <div class="section-head"><h2>技能库</h2><span class="hint">支持多源切换、按分类与开发阶段筛选及选择性同步；增删操作作用于当前所选源目录</span></div>
         <section class="card skills-card">
           <div class="skills-top">
             <div>
@@ -1239,13 +1449,24 @@
               <div class="sub" id="skills-sub">读取中…</div>
             </div>
             <div class="skills-top-actions">
+              <div class="seg" id="skill-view-seg" role="group" aria-label="视图切换">
+                <button type="button" class="seg-btn" data-mode="cards" aria-pressed="true"><span id="ic-view-cards"></span>卡片</button>
+                <button type="button" class="seg-btn" data-mode="table" aria-pressed="false"><span id="ic-view-table"></span>列表</button>
+              </div>
+              <button type="button" class="btn" id="btn-sync-filtered" title="将当前分类/筛选结果选择性同步到指定 Agent"><span class="icon" id="ic-sync-cat"></span>同步当前筛选</button>
               <button class="btn" id="btn-skills" title="重新读取技能列表（读每个 SKILL.md，比刷新状态慢）"><span class="icon" id="ic-skills"></span><span class="spin" id="spin-skills"></span>重新读取</button>
               <button class="btn primary" id="btn-add-skill-2" title="从 .zip 压缩包安装技能到源目录"><span id="ic-add-2"></span>添加技能</button>
             </div>
           </div>
+          <div class="src-bar" id="skill-sources-bar">
+            <span class="src-bar-label">源库</span>
+            <div id="skill-sources" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"></div>
+            <button type="button" class="btn sm ghost" id="btn-manage-src" title="管理多个 Skill 源目录"><span id="ic-manage-src"></span>管理源目录</button>
+          </div>
           <!-- Category filter. `全部` groups the list by category; a chosen one
                shows a flat list of that category only. -->
           <div class="skill-cats" id="skill-cats"></div>
+          <div class="skill-subcats" id="skill-subcats" hidden></div>
           <div class="skills-tools">
             <div class="field">
               <span class="ic" id="ic-search"></span>
@@ -1265,6 +1486,7 @@
             <span class="sel-count" id="sel-count">已选 0 个</span>
             <span class="sel-total" id="sel-total"></span>
             <span class="grow"></span>
+            <button type="button" class="btn sm primary" id="sel-sync" title="把选中的技能同步到指定的 Agent"><span id="ic-sel-sync"></span>同步所选到 Agent</button>
             <button type="button" class="btn sm" id="sel-invert" title="反选当前可见的技能">反选</button>
             <button type="button" class="btn sm" id="sel-none" title="取消选择">取消选择</button>
             <button type="button" class="btn sm danger" id="sel-delete" title="删除选中的技能（需确认）">删除所选</button>
@@ -1273,7 +1495,10 @@
                wrong place to announce a selection: a region that appears
                together with its text is not spoken. This one never hides. -->
           <span class="sr-only" id="sel-live" role="status" aria-live="polite"></span>
-          <div class="skills-table">
+          <div class="skills-cards-wrap" id="skills-cards-wrap">
+            <div id="skills-cards"></div>
+          </div>
+          <div class="skills-table" id="skills-table" hidden>
             <!-- The header scrolls with the rows and parks itself at the top of
                  the viewport, so the columns keep their labels no matter how
                  far the list is scrolled. It has to live inside the scroller for
@@ -1366,6 +1591,86 @@
       <div class="grow"></div>
       <button type="button" class="btn" id="add-cancel">取消</button>
       <button type="button" class="btn primary" id="add-confirm" disabled>上传并添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- ------------------------------------------------------------- 技能详情 -->
+<div class="overlay" id="detail-overlay" hidden>
+  <div class="dialog xl" role="dialog" aria-modal="true" aria-labelledby="detail-title" id="detail-dialog">
+    <div class="dialog-head">
+      <div>
+        <h2 id="detail-title">技能详情</h2>
+        <div class="sub" id="detail-sub"></div>
+      </div>
+      <button type="button" class="dialog-close" id="detail-close" title="关闭（Esc）" aria-label="关闭技能详情"></button>
+    </div>
+    <div class="dialog-body" id="detail-body">读取中…</div>
+    <div class="dialog-foot">
+      <button type="button" class="btn sm" id="detail-copy-path">复制路径</button>
+      <div class="grow"></div>
+      <button type="button" class="btn" id="detail-cancel">关闭</button>
+      <button type="button" class="btn primary" id="detail-sync">同步到指定 Agent</button>
+    </div>
+  </div>
+</div>
+
+<!-- ----------------------------------------------------------- 选择性同步 -->
+<div class="overlay" id="sync-sel-overlay" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="sync-sel-title" id="sync-sel-dialog">
+    <div class="dialog-head">
+      <div>
+        <h2 id="sync-sel-title">同步到指定 Agent</h2>
+        <div class="sub" id="sync-sel-sub"></div>
+      </div>
+      <button type="button" class="dialog-close" id="sync-sel-close" title="取消（Esc）" aria-label="取消选择性同步"></button>
+    </div>
+    <div class="dialog-body">
+      <p style="font-size:12px;color:var(--muted-foreground)">仅同步所选技能到勾选的 Agent（按目标配置自动采用 junction 或 copy 模式）；目标目录里已有的非 SkillBridge 同名技能会被安全跳过，不会覆盖。</p>
+      <div class="del-names" id="sync-sel-skills" style="margin:0 0 14px;max-height:110px"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <span style="font-size:12px;font-weight:600">选择目标 Agent</span>
+        <span class="grow"></span>
+        <button type="button" class="btn sm ghost" id="sync-tgt-all">全选</button>
+        <button type="button" class="btn sm ghost" id="sync-tgt-missing">仅选尚未覆盖的</button>
+        <button type="button" class="btn sm ghost" id="sync-tgt-none">清空</button>
+      </div>
+      <div class="target-pick-grid" id="sync-sel-targets"></div>
+      <ul class="result-list" id="sync-sel-result"></ul>
+    </div>
+    <div class="dialog-foot">
+      <span class="muted" id="sync-sel-note" style="font-size:12px"></span>
+      <div class="grow"></div>
+      <button type="button" class="btn" id="sync-sel-cancel">关闭</button>
+      <button type="button" class="btn primary" id="sync-sel-confirm">执行同步</button>
+    </div>
+  </div>
+</div>
+
+<!-- ----------------------------------------------------------- 源目录管理 -->
+<div class="overlay" id="src-overlay" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="src-title" id="src-dialog">
+    <div class="dialog-head">
+      <div>
+        <h2 id="src-title">管理 Skill 源目录</h2>
+        <div class="sub">可同时登记多个本地技能库并在界面中随时切换，不改动 CC Switch 数据库</div>
+      </div>
+      <button type="button" class="dialog-close" id="src-close" title="关闭（Esc）" aria-label="关闭源目录管理"></button>
+    </div>
+    <div class="dialog-body">
+      <div class="src-mgr-list" id="src-mgr-list"></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">添加新的本地源目录</div>
+        <div class="src-form">
+          <div class="field"><input type="text" id="src-add-name" placeholder="显示名称（如：前端库）" autocomplete="off"></div>
+          <div class="field"><input type="text" id="src-add-path" placeholder="本地路径（如：C:\...\dev）" autocomplete="off"></div>
+          <button type="button" class="btn primary" id="src-add-btn">添加源</button>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <div class="grow"></div>
+      <button type="button" class="btn" id="src-cancel">关闭</button>
     </div>
   </div>
 </div>
@@ -1496,23 +1801,21 @@
   function enter(el, opts) {
     if (!el || REDUCED) return;
     opts = opts || {};
-    var kf = { opacity: [0, 1], transform: ['translateY(8px) scale(.98)', 'none'] };
-    var o = { duration: opts.duration || 0.5, delay: opts.delay || 0 };
+    var kf = { opacity: [0, 1] };
+    var o = { duration: opts.duration || 0.2, delay: opts.delay || 0 };
     var play = function () { motion(el, kf, o); };
-    // inView keeps a long list from running every animation before the reader
-    // scrolls to it; the static state is already final, so nothing is lost.
     try { if (MO && MO.inView) { MO.inView(el, play, { margin: '-8% 0px -8% 0px' }); return; } } catch (e) { }
     play();
   }
   function enterStagger(list, step, opts) {
     if (!list || !list.length) return;
     var p = (opts && opts.pageNumber) || 0;
-    step = step || 0.03;
+    step = step || 0.02;
     try {
       if (MO && MO.inView && MO.stagger && MO.animate && p === 0) {
         MO.inView(list[0], function () {
-          MO.animate(list, { opacity: [0, 1], transform: ['translateY(8px) scale(.98)', 'none'] },
-            { duration: 0.45, delay: MO.stagger(step), easing: EASE });
+          MO.animate(list, { opacity: [0, 1] },
+            { duration: 0.2, delay: MO.stagger(step), easing: EASE });
         }, { margin: '-5% 0px -5% 0px' });
         return;
       }
@@ -1545,11 +1848,13 @@
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('sb-theme', t); } catch (e) { }
-    var b = $('btn-theme');
-    if (b) {
-      b.innerHTML = icon(t === 'light' ? 'Moon' : 'Sun', 15);
-      b.title = t === 'light' ? '切换到深色主题' : '切换到浅色主题';
-    }
+    var icName = t === 'light' ? 'Moon' : 'Sun';
+    var ttl = t === 'light' ? '切换到深色主题' : '切换到浅色主题';
+    [$('btn-theme'), $('btn-theme-top')].forEach(function (b) {
+      if (!b) return;
+      b.innerHTML = icon(icName, 15);
+      b.title = ttl;
+    });
   }
   function initTheme() {
     var t = null;
@@ -1580,10 +1885,10 @@
   }
 
   /* ============================================================ toasts */
-  var toastTimer = {};
   function toast(kind, title, detail, ms) {
     var host = $('toasts');
     if (!host) return;
+    var durMs = ms || 6000;
     var t = document.createElement('div');
     t.className = 'toast ' + (kind || 'info');
     var ic = kind === 'ok' ? 'CircleCheckBig' : kind === 'warn' ? 'TriangleAlert' : kind === 'fail' ? 'CircleX' : 'Info';
@@ -1593,30 +1898,26 @@
     host.appendChild(t);
     enter(t);
     var life = t.querySelector('.life');
-    toastTimer[t] = null;
+    t._toastTimer = null;
     var startTimer = function (dur) {
       if (!life) return;
       var a = motion(life, { transform: ['scaleX(1)', 'scaleX(0)'] }, { duration: dur / 1000, easing: 'linear' });
-      toastTimer[t] = setTimeout(function () { close(true); }, dur);
+      t._toastTimer = setTimeout(function () { close(true); }, dur);
       if (a && a.finished) a.finished.then(function () { }, function () { });
     };
     var close = function (now) {
-      if (toastTimer[t]) { clearTimeout(toastTimer[t]); toastTimer[t] = null; }
-      // Slide out to the right, then remove. The removal is what matters; the
-      // animation is decoration and is skipped when motion is off.
+      if (t._toastTimer) { clearTimeout(t._toastTimer); t._toastTimer = null; }
       var rm = function () { if (t.parentNode) t.parentNode.removeChild(t); };
       if (now || REDUCED) { rm(); return; }
-      motionThen(t, { opacity: 0, transform: 'translateX(24px)', height: [t.offsetHeight + 'px', '0px'], marginBottom: 0 },
-        { duration: 0.28 }, rm);
+      motionThen(t, { opacity: [1, 0] }, { duration: 0.2 }, rm);
     };
     t.setAttribute('data-close', '');
     t.addEventListener('click', function (ev) {
       if (ev.target && ev.target.tagName === 'A') return;
       close();
     });
-    // Hover pauses the countdown, so a long message can be read to the end.
     t.addEventListener('mouseenter', function () {
-      if (toastTimer[t]) { clearTimeout(toastTimer[t]); toastTimer[t] = null; }
+      if (t._toastTimer) { clearTimeout(t._toastTimer); t._toastTimer = null; }
       var a = motion(life, { transform: getComputedStyle(life).transform }, {});
       if (a && a.cancel) a.cancel();
     });
@@ -1626,13 +1927,12 @@
       var sx = 1;
       try {
         var mm = m && m.match(/matrix\(([-\d.]+)/);
-        if (mm) sx = parseFloat(mm[1]);
+        if (mm) sx = Math.max(0.05, Math.min(1, parseFloat(mm[1])));
       } catch (e) { sx = 1; }
-      var dur = Math.max(600, ms * sx);
       motion(life, { transform: 'scaleX(' + sx + ')' }, { duration: 0 });
-      startTimer(dur);
+      startTimer(Math.max(600, durMs * sx));
     });
-    startTimer(ms || 6000);
+    startTimer(durMs);
     return { close: close };
   }
 
@@ -1721,8 +2021,8 @@
     openDialog = id;
     progress(true);
     setTimeout(function () { progress(false); }, 260);
-    motionThen(ov, { opacity: [0, 1] }, { duration: 0.2 }, function () {
-      motion(dlg, { opacity: [0, 1], transform: ['translateY(8px) scale(.95)', 'none'] }, { duration: 0.24, easing: EASE });
+    motionThen(ov, { opacity: [0, 1] }, { duration: 0.18 }, function () {
+      motion(dlg, { opacity: [0, 1] }, { duration: 0.2, easing: EASE });
     });
     var f = dlg.querySelector('[data-autofocus]') || dlg.querySelector('button, [href], input, select, textarea');
     if (f) { try { f.focus({ preventScroll: true }); } catch (e) { } }
@@ -1738,12 +2038,11 @@
       if (openDialog === id) openDialog = null;
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { } }
       if (id === 'add') addReset();
-      // Armed for a delete, then cancelled with Esc: the selection must not
-      // stay armed behind a closed dialog.
       if (id === 'del') pendingDeletes = [];
+      if (id === 'sync-sel') pendingSyncSkills = [];
     };
-    motionThen(dlg, { opacity: [1, 0], transform: [ 'none', 'translateY(6px) scale(.98)'] }, { duration: 0.16 },
-      function () { motionThen(ov, { opacity: [1, 0] }, { duration: 0.16 }, done); });
+    motionThen(dlg, { opacity: [1, 0] }, { duration: 0.14 },
+      function () { motionThen(ov, { opacity: [1, 0] }, { duration: 0.14 }, done); });
   }
   document.addEventListener('keydown', function (ev) {
     if (!openDialog) return;
@@ -1852,7 +2151,7 @@
     var out = names.slice(0, lim).map(function (n) {
       return '<span class="chip' + (hot ? ' hot' : '') + '">' + esc(n) + '</span>';
     }).join('');
-    if (names.length > lim) out += '<span class="chip more">…等 ' + names.length + ' 个</span>';
+    if (names.length > lim) out += '<span class="chip more">…共 ' + names.length + ' 个</span>';
     return out;
   }
 
@@ -1959,12 +2258,10 @@
      `size`, `modified`, `intro` (the Chinese one-liner from the catalog),
      `description` (SKILL.md's own text), `cat`, `cat_name`, `covered`, `path`. */
   var skillState = {
-    cat: 'all', q: '', onlyGap: false,
+    cat: 'all', subcat: 'all', q: '', onlyGap: false,
     sortKey: 'name', sortDir: 1,
+    viewMode: 'cards', sourceId: '',
     open: {}, loaded: false, loading: false,
-    // name -> true for every ticked row. Kept here rather than read back off
-    // the DOM so the list can be re-sorted, filtered or re-rendered without
-    // losing the selection.
     sel: {}
   };
   var skillsData = null;
@@ -1989,12 +2286,33 @@
     var q = skillState.q.trim().toLowerCase();
     return (skillsData.skills || []).filter(function (s) {
       if (skillState.cat !== 'all' && s.cat !== skillState.cat) return false;
+      if (skillState.subcat !== 'all' && s.subcat !== skillState.subcat) return false;
       if (skillState.onlyGap && gapOf(s) === 0) return false;
       if (!q) return true;
       return (s.name || '').toLowerCase().indexOf(q) >= 0 ||
              (s.intro || '').toLowerCase().indexOf(q) >= 0 ||
              (s.description || '').toLowerCase().indexOf(q) >= 0;
     });
+  }
+
+  function renderSourceBar(data) {
+    var host = $('skill-sources');
+    if (!host) return;
+    var list = (data && data.sources) || (state.snapshot && state.snapshot.sources) || [];
+    if (!list.length) { host.innerHTML = ''; return; }
+    var curPath = (data && data.source) || '';
+    if (!skillState.sourceId) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].path === curPath || list[i].active) { skillState.sourceId = list[i].id; break; }
+      }
+    }
+    host.innerHTML = list.map(function (src) {
+      var on = (src.id === skillState.sourceId) || (!skillState.sourceId && src.active);
+      return '<button type="button" class="src-pill' + (src.exists ? '' : ' missing') + '" data-src-id="' + esc(src.id) +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(src.path) + '">' +
+        '<span class="dot"></span><span>' + esc(src.name) + '</span>' +
+        '<span class="n">' + num(src.skill_count) + '</span></button>';
+    }).join('');
   }
 
   function renderCats() {
@@ -2008,6 +2326,33 @@
         '<span class="n">' + c.count + '</span></button>';
     }).join('');
     $('tab-skill-count').textContent = (skillsData.skills || []).length ? String((skillsData.skills || []).length) : '';
+    renderSubcats();
+  }
+
+  function renderSubcats() {
+    var el = $('skill-subcats');
+    if (!el) return;
+    var subs = (skillsData && skillsData.subcats) || [];
+    var matched = subs.filter(function (sc) {
+      return skillState.cat === 'all' || sc.cat === skillState.cat;
+    });
+    if (!matched.length) {
+      el.hidden = true;
+      el.innerHTML = '';
+      skillState.subcat = 'all';
+      return;
+    }
+    var valid = false;
+    for (var i = 0; i < matched.length; i++) if (matched[i].id === skillState.subcat) valid = true;
+    if (!valid) skillState.subcat = 'all';
+    var items = [{ id: 'all', name: '全部阶段', count: 0 }].concat(matched);
+    el.hidden = false;
+    el.innerHTML = '<span style="font-size:11px;color:var(--muted-foreground);margin-right:2px">开发阶段:</span>' +
+      items.map(function (sc) {
+        return '<button type="button" class="subcat-chip" data-subcat="' + esc(sc.id) + '" aria-pressed="' +
+          (skillState.subcat === sc.id ? 'true' : 'false') + '">' + esc(sc.name) +
+          (sc.count ? '<span class="n">' + sc.count + '</span>' : '') + '</button>';
+      }).join('');
   }
 
   function skillRow(s) {
@@ -2033,15 +2378,14 @@
       ' title="删除 ' + esc(s.name) + '" aria-label="删除 ' + esc(s.name) + '">' + icon('Trash2', 14) + '</button></div>';
   }
 
-  function skillDetailInner(s) {
+  function skillDetailInner(s, chipLimit) {
+    var lim = chipLimit || 8;
     var hasKeys = Object.keys(s.has || {});
-    // `has` is what is on disk; `modeOf` is what config.json asks for. The two
-    // disagreeing is exactly the drift the sync repairs, so the row says so
-    // rather than reporting a target as simply "synced".
     var drift = hasKeys.filter(function (n) { return s.has[n] !== modeOf[n]; });
     function col(title, names, hot, empty) {
-      return '<h4>' + esc(title) + ' <span class="n">' + names.length + '</span></h4>' +
-        (names.length ? chipRow(names, hot) : '<div class="detail-empty">' + esc(empty) + '</div>');
+      return '<div class="skill-col"><h4>' + esc(title) + ' <span class="n">' + names.length + '</span></h4>' +
+        (names.length ? ('<div class="chip-row">' + chipRow(names, hot, lim) + '</div>') : '<div class="detail-empty">' + esc(empty) + '</div>') +
+        '</div>';
     }
     var cols = '';
     cols += col('已同步到', hasKeys, false, '还没有同步到任何目标。');
@@ -2059,12 +2403,41 @@
       '<div class="skill-cols">' + cols + '</div>';
   }
 
+  function skillCardHtml(s) {
+    var picked = !!skillState.sel[s.name];
+    var total = Math.max(1, covOf(s) + gapOf(s));
+    var pct = Math.round(covOf(s) / total * 100);
+    var tagText = s.subcat_name || s.cat_name || '技能';
+    var summary = s.intro || s.description || '暂无描述';
+    return '<article class="skill-card' + (picked ? ' picked' : '') + '" data-card-name="' + esc(s.name) + '">' +
+      '<div class="sc-top">' +
+      '<label class="sc-check" title="选择 ' + esc(s.name) + '"><input type="checkbox" data-card-check="' + esc(s.name) + '"' + (picked ? ' checked' : '') + ' aria-label="选择 ' + esc(s.name) + '"></label>' +
+      '<span class="sc-name" title="' + esc(s.name) + '">' + esc(s.name) + '</span>' +
+      '<span class="sc-tag">' + esc(tagText) + '</span></div>' +
+      '<div class="sc-desc' + (s.intro ? ' has-intro' : '') + '" title="' + esc(summary) + '">' + esc(summary) + '</div>' +
+      '<div class="sc-foot">' +
+      '<div class="sc-cov" title="' + covOf(s) + ' / ' + (covOf(s) + gapOf(s)) + ' 个目标已同步">' +
+      '<span class="cov-bar' + (gapOf(s) ? ' partial' : '') + '"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="cov-num num' + (gapOf(s) ? '' : ' full') + '">' + covOf(s) + '/' + (covOf(s) + gapOf(s)) + '</span></div>' +
+      '<span class="sc-meta">' + esc(skillSizeText(s.size)) + '</span>' +
+      '<div class="sc-actions">' +
+      '<button type="button" class="sc-btn" data-detail="' + esc(s.name) + '" title="查看 SKILL.md 详情">' + icon('Eye', 13) + '</button>' +
+      '<button type="button" class="sc-btn sync" data-sync-one="' + esc(s.name) + '" title="同步此技能到指定 Agent">' + icon('Send', 13) + '同步</button>' +
+      '<button type="button" class="sc-btn del" data-del="' + esc(s.name) + '" title="删除 ' + esc(s.name) + '">' + icon('Trash2', 13) + '</button>' +
+      '</div></div></article>';
+  }
+
   function renderSkills() {
     var host = $('skills-list');
+    var cardsHost = $('skills-cards');
+    var cardsWrap = $('skills-cards-wrap');
+    var tableWrap = $('skills-table');
+    var isCards = (skillState.viewMode === 'cards');
+    if (cardsWrap) cardsWrap.hidden = !isCards;
+    if (tableWrap) tableWrap.hidden = isCards;
+
     var total = (skillsData && skillsData.skills || []).length;
     if (skillState.loading) {
-      // Placeholders shaped like the result, so the table keeps its height and
-      // the columns keep their widths while 100+ SKILL.md files are read.
       host.innerHTML = '';
       for (var i = 0; i < 6; i++) {
         var r = document.createElement('div');
@@ -2074,6 +2447,7 @@
           '<span class="sk-line sk-w-3 shimmer"></span><span class="sk-line sk-w-3 shimmer"></span>';
         host.appendChild(r);
       }
+      if (cardsHost) cardsHost.innerHTML = '<div class="empty"><p>正在读取源目录里的 SKILL.md…</p></div>';
       $('skills-sub').textContent = '正在读取源目录里的 SKILL.md…';
       $('skills-note').textContent = '';
       return;
@@ -2083,24 +2457,60 @@
     var rows = visibleSkills().slice();
     rows.sort(SORTS[skillState.sortKey]);
     if (skillState.sortDir < 0) rows.reverse();
+    var syncCatBtn = $('btn-sync-filtered');
+    if (syncCatBtn) {
+      syncCatBtn.disabled = rows.length === 0;
+      var icSyncCat = syncCatBtn.querySelector('.icon');
+      syncCatBtn.innerHTML = (icSyncCat ? icSyncCat.outerHTML : '') + '同步当前筛选 (' + rows.length + ')';
+    }
 
     $('skills-sub').textContent = total + ' 个技能 · ' + (skillsData.categories || []).length + ' 个分类' +
+      (skillsData.source ? (' · ' + skillsData.source) : '') +
       (skillsData.source_exists ? '' : ' · 源目录不存在');
     $('skills-note').textContent = '显示 ' + rows.length + ' / ' + total + ' 个';
     if (!rows.length) {
-      host.innerHTML = '<div class="empty"><div class="ic">' + icon('SearchX', 26) + '</div>' +
+      var emptyHtml = '<div class="empty"><div class="ic">' + icon('SearchX', 26) + '</div>' +
         '<h3>没有匹配的技能</h3><p>换个关键词，或者清除筛选试试。</p></div>';
-      // Nothing visible, so the header box goes empty — but a selection made
-      // under another filter is still armed and the bar keeps saying so.
+      host.innerHTML = emptyHtml;
+      if (cardsHost) cardsHost.innerHTML = emptyHtml;
       renderSelBar();
       syncHeadCheck();
       return;
     }
+
+    // Card view rendering
+    if (cardsHost) {
+      if (skillState.cat === 'all') {
+        var cgroups = {}, corder = [];
+        rows.forEach(function (s) {
+          var c = s.cat || 'other';
+          if (!cgroups[c]) { cgroups[c] = []; corder.push(c); }
+          cgroups[c].push(s);
+        });
+        cardsHost.innerHTML = corder.map(function (code) {
+          var items = cgroups[code];
+          var allFull = items.every(function (x) { return gapOf(x) === 0; });
+          var name = items[0].cat_name || code;
+          var desc = '';
+          for (var i = 0; i < (skillsData.categories || []).length; i++) {
+            if (skillsData.categories[i].id === code) desc = skillsData.categories[i].desc || '';
+          }
+          return '<div class="card-group" data-group="' + esc(code) + '">' +
+            '<div class="card-group-head" role="button" tabindex="0" aria-expanded="true">' +
+            '<span class="skill-caret">' + icon('ChevronDown', 13) + '</span>' +
+            '<span class="skill-group-name">' + esc(name) + '</span>' +
+            '<span class="skill-group-desc truncate" title="' + esc(desc) + '">' + esc(desc) + '</span>' +
+            '<span class="skill-group-count num' + (allFull ? ' all' : '') + '">' + items.length + ' 个</span></div>' +
+            '<div class="skill-card-grid">' + items.map(skillCardHtml).join('') + '</div></div>';
+        }).join('');
+      } else {
+        cardsHost.innerHTML = '<div class="skill-card-grid">' + rows.map(skillCardHtml).join('') + '</div>';
+      }
+    }
+
+    // Table view rendering (kept intact for list toggle and smoke suite)
     var html = '';
     if (skillState.cat === 'all') {
-      // Grouped by category, in the order the rows came out sorted: the reader
-      // scans for a group and then inside it, which is faster than one flat
-      // 120-row list with the category only visible in a detail.
       var groups = {}, order = [];
       rows.forEach(function (s) {
         var c = s.cat || 'other';
@@ -2134,8 +2544,6 @@
     }
     host.innerHTML = html;
     enterStagger(Array.prototype.slice.call(host.querySelectorAll('.skill-row')), 0.012);
-    // The bar and the header box describe the VISIBLE rows, so every repaint
-    // (a keystroke in the search box, a sort, a filter) has to restate them.
     renderSelBar();
     syncHeadCheck();
   }
@@ -2159,6 +2567,12 @@
     if (on) { skillState.sel[name] = true; } else { delete skillState.sel[name]; }
     var row = rowEl(name);
     if (row) row.classList[on ? 'add' : 'remove']('picked');
+    var card = document.querySelector('.skill-card[data-card-name="' + name.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]');
+    if (card) {
+      card.classList[on ? 'add' : 'remove']('picked');
+      var cb = card.querySelector('input[data-card-check]');
+      if (cb) cb.checked = !!on;
+    }
     renderSelBar();
     syncHeadCheck();
   }
@@ -2172,33 +2586,37 @@
     return Array.prototype.slice.call(host.querySelectorAll('.skill-row'))
       .map(function (r) { return r.getAttribute('data-name'); });
   }
-  // Shift+click ticks every row between the last one ticked and this one - the
-  // gesture people already know from file managers and data tables, and the only
-  // way to take a batch out of a 20-row list without 20 separate clicks.
+  function domCardNames() {
+    var host = $('skills-cards');
+    if (!host) return [];
+    return Array.prototype.slice.call(host.querySelectorAll('.skill-card'))
+      .map(function (c) { return c.getAttribute('data-card-name'); });
+  }
   var lastTick = null;
   function selTick(name, on, ev) {
     if (ev && ev.shiftKey && lastTick && lastTick !== name) {
-      var rows = domRowNames();
+      var rows = (skillState.viewMode === 'cards') ? domCardNames() : domRowNames();
       var a = -1, b = -1;
       for (var i = 0; i < rows.length; i++) {
         if (rows[i] === lastTick) a = i;
         if (rows[i] === name) b = i;
       }
-      // A name the current filter hides can't anchor a range, so fall back to
-      // the plain tick rather than guessing which rows the operator meant.
       if (a >= 0 && b >= 0) {
         if (a > b) { var swap = a; a = b; b = swap; }
         for (var j = a; j <= b; j++) {
           var nm = rows[j];
           skillState.sel[nm] = true;
-          // Patching the rows in place, the way a single tick does: repainting
-          // would collapse every open detail, throw away the scroll position
-          // and drop the focus off the box that was just shift-clicked.
           var el = rowEl(nm);
           if (el) {
             el.classList.add('picked');
             var bx = el.querySelector('input[data-check]');
             if (bx) bx.checked = true;
+          }
+          var card = document.querySelector('.skill-card[data-card-name="' + nm.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]');
+          if (card) {
+            card.classList.add('picked');
+            var cbx = card.querySelector('input[data-card-check]');
+            if (cbx) cbx.checked = true;
           }
         }
         lastTick = name;
@@ -2312,28 +2730,30 @@
     skillState.loading = true;
     renderSkills();
     progress(true);
-    api('/api/skills' + (again ? '?again=1' : ''), {}, function (data) {
+    var qs = [];
+    if (again) qs.push('again=1');
+    if (skillState.sourceId) qs.push('source=' + encodeURIComponent(skillState.sourceId));
+    var url = '/api/skills' + (qs.length ? ('?' + qs.join('&')) : '');
+    api(url, {}, function (data) {
       skillState.loading = false;
       progress(false);
       if (!data || data.error) {
         $('skills-list').innerHTML = '<div class="empty"><div class="ic">' + icon('TriangleAlert', 26) + '</div>' +
           '<h3>读取失败</h3><p>' + esc((data && data.error) || '未知错误') + '</p></div>';
+        if ($('skills-cards')) $('skills-cards').innerHTML = $('skills-list').innerHTML;
         $('skills-sub').textContent = '读取失败';
         toast('fail', '读取技能失败', (data && data.error) || '未知错误');
         return;
       }
       skillsData = data;
       skillState.loaded = true;
-      // An expanded row is identified by skill name, and reloading the list
-      // replaces every element - so the open set has to start empty. A
-      // selection survives a reload on purpose (the operator may have ticked
-      // rows, then hit 重新读取), but only for skills the reload still lists.
       skillState.open = {};
       var still = {};
       (data.skills || []).forEach(function (s) { if (skillState.sel[s.name]) still[s.name] = true; });
       skillState.sel = still;
       modeOf = {};
       (data.targets || []).forEach(function (t) { modeOf[t.name] = t.mode; });
+      renderSourceBar(data);
       renderCats();
       renderSkills();
       if (again) toast('ok', '技能列表已重新读取', (data.skills || []).length + ' 个技能。');
@@ -2344,7 +2764,8 @@
   function refresh() {
     if (state.stopped) return;
     progress(true);
-    api('/api/status', {}, function (data) {
+    var url = '/api/status' + (skillState.sourceId ? ('?source=' + encodeURIComponent(skillState.sourceId)) : '');
+    api(url, {}, function (data) {
       progress(false);
       if (!data) return;
       if (data.error) {
@@ -2355,10 +2776,12 @@
       }
       state.snapshot = data;
       renderSourceCard(data);
+      renderSourceBar(data);
       renderHero(data);
       renderStats(data);
       renderTargets(data);
       renderRunPill(data);
+      if ($('src-overlay') && !$('src-overlay').hidden) renderSourceManager();
       if (currentView === 'skills') renderSkills();
     });
   }
@@ -2544,7 +2967,7 @@
     Busy($('del-confirm'), true);
     $('del-note').textContent = one ? '正在删除…' : ('正在删除 ' + names.length + ' 个技能…');
     api(one ? '/api/skills/delete' : '/api/skills/delete-many',
-      { method: 'POST', json: one ? { by: 'ui', name: names[0] } : { by: 'ui', names: names } },
+      { method: 'POST', json: one ? { by: 'ui', name: names[0], source_id: skillState.sourceId } : { by: 'ui', names: names, source_id: skillState.sourceId } },
       function (data) {
         Busy($('del-confirm'), false);
         if (data && data.ok) {
@@ -2656,7 +3079,7 @@
           '<span class="txt">读取文件失败：' + esc(String(e)) + '</span></li>';
         return;
       }
-      api('/api/skills/add', { method: 'POST', json: { by: 'ui', data: b64 }, timeout: 600000 }, function (data) {
+      api('/api/skills/add', { method: 'POST', json: { by: 'ui', data: b64, source_id: skillState.sourceId }, timeout: 600000 }, function (data) {
         addBusy = false;
         Busy($('add-confirm'), false);
         if (data && data.ok) {
@@ -2692,6 +3115,211 @@
     rd.readAsArrayBuffer(addFile);
   }
 
+  /* --------------------------------------------------- detail / selective sync / sources */
+  function renderMarkdownSafe(raw) {
+    var text = String(raw || '').replace(/\r\n/g, '\n');
+    // Strip leading YAML frontmatter into a clean metadata note
+    var body = text;
+    if (text.indexOf('---\n') === 0) {
+      var end = text.indexOf('\n---\n', 4);
+      if (end > 0) body = text.slice(end + 5);
+    }
+    var lines = body.split('\n');
+    var out = [], inCode = false, codeBuf = [], inList = false;
+    var inlineFmt = function (s) {
+      var h = esc(s);
+      h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+      h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      return h;
+    };
+    var closeList = function () {
+      if (inList) { out.push('</ul>'); inList = false; }
+    };
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (ln.indexOf('```') === 0) {
+        closeList();
+        if (!inCode) { inCode = true; codeBuf = []; }
+        else { out.push('<pre><code>' + esc(codeBuf.join('\n')) + '</code></pre>'); inCode = false; }
+        continue;
+      }
+      if (inCode) { codeBuf.push(ln); continue; }
+      if (!ln.trim()) { closeList(); continue; }
+      var hm = ln.match(/^(#{1,4})\s+(.*)$/);
+      if (hm) {
+        closeList();
+        var lv = hm[1].length;
+        out.push('<h' + lv + '>' + inlineFmt(hm[2]) + '</h' + lv + '>');
+        continue;
+      }
+      if (ln.indexOf('> ') === 0) {
+        closeList();
+        out.push('<blockquote>' + inlineFmt(ln.slice(2)) + '</blockquote>');
+        continue;
+      }
+      var lm = ln.match(/^\s*[-*]\s+(.*)$/) || ln.match(/^\s*\d+\.\s+(.*)$/);
+      if (lm) {
+        if (!inList) { out.push('<ul>'); inList = true; }
+        out.push('<li>' + inlineFmt(lm[1]) + '</li>');
+        continue;
+      }
+      closeList();
+      out.push('<p>' + inlineFmt(ln) + '</p>');
+    }
+    closeList();
+    if (inCode) out.push('<pre><code>' + esc(codeBuf.join('\n')) + '</code></pre>');
+    return out.join('');
+  }
+
+  var detailSkillName = '';
+  var detailRawMd = '';
+  var detailMode = 'rich';
+  function renderDetailMarkdown() {
+    var host = $('detail-md-host');
+    if (!host) return;
+    host.innerHTML = detailMode === 'raw'
+      ? ('<pre class="det-md">' + esc(detailRawMd) + '</pre>')
+      : ('<div class="det-md-rich">' + renderMarkdownSafe(detailRawMd) + '</div>');
+  }
+  function openSkillDetail(name) {
+    var s = findSkill(name);
+    if (!s) return;
+    detailSkillName = name;
+    detailRawMd = '';
+    $('detail-title').textContent = name;
+    $('detail-sub').textContent = (s.cat_name || '其他') + (s.subcat_name ? (' · ' + s.subcat_name) : '') +
+      ' · ' + num(s.files) + ' 个文件 · ' + skillSizeText(s.size);
+    $('detail-body').innerHTML = '<div class="det-badges">' +
+      '<span class="badge">' + esc(s.cat_name || '其他') + '</span>' +
+      (s.subcat_name ? '<span class="badge">' + esc(s.subcat_name) + '</span>' : '') +
+      '<span class="badge ' + (gapOf(s) ? '' : 'junction') + '">覆盖 ' + covOf(s) + '/' + (covOf(s) + gapOf(s)) + ' 个 Agent</span>' +
+      '</div>' + skillDetailInner(s, 99) +
+      '<div class="det-md-bar"><h4>SKILL.md 文档与目录文件</h4><span class="grow"></span>' +
+      '<div class="seg" id="detail-md-seg" role="group" aria-label="文档格式切换">' +
+      '<button type="button" class="seg-btn" data-md-mode="rich" aria-pressed="' + (detailMode === 'rich' ? 'true' : 'false') + '">阅读视图</button>' +
+      '<button type="button" class="seg-btn" data-md-mode="raw" aria-pressed="' + (detailMode === 'raw' ? 'true' : 'false') + '">Markdown 原文</button>' +
+      '</div></div>' +
+      '<div id="detail-extra" class="muted" style="font-size:12px">正在读取 SKILL.md…</div>';
+    var mdSeg = $('detail-md-seg');
+    if (mdSeg) mdSeg.onclick = function (ev) {
+      var b = closestAttr(ev.target, mdSeg, 'data-md-mode');
+      if (!b) return;
+      detailMode = b.getAttribute('data-md-mode') || 'rich';
+      var btns = mdSeg.querySelectorAll('.seg-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i] === b ? 'true' : 'false');
+      renderDetailMarkdown();
+    };
+    dialogOpen('detail');
+    var qs = 'name=' + encodeURIComponent(name) + (skillState.sourceId ? ('&source=' + encodeURIComponent(skillState.sourceId)) : '');
+    api('/api/skill-detail?' + qs, {}, function (data) {
+      if (detailSkillName !== name) return;
+      var box = $('detail-extra');
+      if (!box) return;
+      if (!data || !data.ok) {
+        box.innerHTML = '<span style="color:var(--destructive-text)">' + esc((data && data.error) || '读取失败') + '</span>';
+        return;
+      }
+      detailRawMd = data.markdown || '';
+      var filesHtml = (data.files || []).length
+        ? '<div class="det-files">' + data.files.map(function (f) {
+            return '<span class="chip">' + esc(f.path) + ' (' + esc(skillSizeText(f.size)) + ')</span>';
+          }).join('') + '</div>'
+        : '';
+      box.innerHTML = filesHtml + '<div id="detail-md-host"></div>';
+      renderDetailMarkdown();
+    });
+  }
+
+  var pendingSyncSkills = [];
+  var syncBusy = false;
+  function openSelectiveSync(names, label) {
+    var list = [];
+    for (var i = 0; i < (names || []).length; i++) if (names[i]) list.push(names[i]);
+    if (!list.length) { toast('warn', '没有可同步的技能', '请先选择至少一个技能。'); return; }
+    pendingSyncSkills = list;
+    $('sync-sel-title').textContent = '同步到指定 Agent（' + list.length + ' 个技能）';
+    $('sync-sel-sub').textContent = label || (list.length === 1 ? list[0] : ('来自 ' + ((skillsData && skillsData.source) || '当前源')));
+    $('sync-sel-skills').innerHTML = list.map(function (n) { return '<code>' + esc(n) + '</code>'; }).join('');
+    $('sync-sel-result').innerHTML = '';
+    $('sync-sel-note').textContent = '';
+
+    var missingSet = {};
+    for (var j = 0; j < list.length; j++) {
+      var sk = findSkill(list[j]);
+      if (sk && sk.missing) {
+        for (var k = 0; k < sk.missing.length; k++) missingSet[sk.missing[k]] = true;
+      }
+    }
+    var targets = (skillsData && skillsData.targets) || (state.snapshot && state.snapshot.targets) || [];
+    $('sync-sel-targets').innerHTML = targets.map(function (t) {
+      var need = !!missingSet[t.name];
+      return '<label class="target-pick' + (need ? ' on' : '') + '">' +
+        '<input type="checkbox" class="sync-tgt-cb" value="' + esc(t.name) + '"' + (need ? ' checked' : '') + '>' +
+        '<span class="target-pick-name" title="' + esc(t.name) + '">' + esc(t.name) + '</span>' +
+        (!need ? '<span class="flag ok" style="padding:1px 6px;font-size:10px">已覆盖</span>' : '') +
+        '<span class="target-pick-mode">' + esc(t.mode || 'junction') + '</span></label>';
+    }).join('');
+    dialogOpen('sync-sel');
+  }
+
+  function runSelectiveSync() {
+    if (syncBusy || !pendingSyncSkills.length) return;
+    var cbs = document.querySelectorAll('.sync-tgt-cb');
+    var tgts = [];
+    for (var i = 0; i < cbs.length; i++) if (cbs[i].checked) tgts.push(cbs[i].value);
+    if (!tgts.length) { toast('warn', '未选目标 Agent', '请至少勾选一个同步目标。'); return; }
+    syncBusy = true;
+    Busy($('sync-sel-confirm'), true);
+    $('sync-sel-note').textContent = '正在同步…';
+    api('/api/sync-selected', {
+      method: 'POST',
+      json: { by: 'ui', source_id: skillState.sourceId, names: pendingSyncSkills, targets: tgts },
+      timeout: 300000
+    }, function (data) {
+      syncBusy = false;
+      Busy($('sync-sel-confirm'), false);
+      if (!data) return;
+      if (data.error) {
+        $('sync-sel-note').textContent = data.error;
+        toast('fail', '选择性同步失败', data.error);
+        return;
+      }
+      var msg = '新建 ' + num(data.created) + ' · 更新 ' + num(data.updated) + ' · 跳过 ' + num(data.skipped) + ' · 失败 ' + num(data.failed);
+      $('sync-sel-note').textContent = msg;
+      var li = [];
+      (data.details || []).slice(0, 40).forEach(function (d) {
+        var cls = d.status === 'failed' ? 'bad' : d.status === 'skipped' ? 'skip' : 'ok';
+        var ic = d.status === 'failed' ? 'CircleX' : d.status === 'skipped' ? 'Minus' : 'CircleCheckBig';
+        li.push('<li class="' + cls + '">' + icon(ic, 13) + '<span class="txt"><b>' + esc(d.skill) + '</b> → ' + esc(d.target) + '（' + esc(d.message) + '）</span></li>');
+      });
+      $('sync-sel-result').innerHTML = li.join('') || '<li class="skip"><span class="txt">所选目标均已包含这些技能，无需变动。</span></li>';
+      toast(data.ok ? 'ok' : 'warn', data.ok ? '选择性同步完成' : '部分条目失败', msg);
+      loadSkills(false);
+      refresh();
+    });
+  }
+
+  function renderSourceManager() {
+    var list = (state.snapshot && state.snapshot.sources) || (skillsData && skillsData.sources) || [];
+    var host = $('src-mgr-list');
+    if (!host) return;
+    if (!list.length) {
+      host.innerHTML = '<div class="detail-empty">暂无配置的源目录。</div>';
+      return;
+    }
+    host.innerHTML = list.map(function (s) {
+      return '<div class="src-mgr-row' + (s.active ? ' active' : '') + '">' +
+        '<div class="src-mgr-info"><div class="src-mgr-name">' + esc(s.name) +
+        (s.active ? ' <span class="badge junction">默认源</span>' : '') +
+        (s.exists ? (' <span class="badge">' + num(s.skill_count) + ' 个技能</span>') : ' <span class="flag fail">目录不存在</span>') +
+        '</div><div class="src-mgr-path">' + esc(s.path) + '</div></div>' +
+        '<button type="button" class="btn sm" data-src-browse="' + esc(s.id) + '">浏览</button>' +
+        (!s.active ? ('<button type="button" class="btn sm primary" data-src-default="' + esc(s.id) + '">设为默认</button>') : '') +
+        (!s.active ? ('<button type="button" class="btn sm danger" data-src-remove="' + esc(s.id) + '">移除</button>') : '') +
+        '</div>';
+    }).join('');
+  }
+
   /* ============================================================== wiring */
   var SORTICON = {
     name: 'ArrowDownAZ', intro: 'ArrowDownWideNarrow', coverage: 'Goal',
@@ -2699,17 +3327,17 @@
   };
 
   function paintStaticIcons() {
-    // Icon-only spans and bare icon slots, filled once from the vendored
-    // Lucide data. Every one of them also carries a text label or an
-    // aria-label, so a missing name is cosmetic rather than a lost meaning.
     var at = {
       'nav-ic-sync': 'RefreshCw', 'nav-ic-skills': 'Library', 'ic-refresh': 'RefreshCw', 'ic-db': 'DatabaseZap',
       'ic-scan': 'Radar',
       'ic-sync': 'Zap', 'ic-skills': 'BookOpen', 'ic-log': 'ScrollText', 'ic-search': 'Search',
       'ic-add-2': 'Plus', 'ic-stop': 'Power',
+      'ic-view-cards': 'LayoutGrid', 'ic-view-table': 'List', 'ic-sync-cat': 'Send',
+      'ic-manage-src': 'FolderPlus', 'ic-sel-sync': 'Send',
       'panel-ic-db': 'Database', 'panel-ic-log': 'FileText', 'panel-ic-scan': 'Bot',
       'add-drop-ic': 'PackagePlus', 'del-close': 'X', 'add-close': 'X',
-      'skill-search-clear': 'X', 'btn-theme': 'Sun'
+      'detail-close': 'X', 'sync-sel-close': 'X', 'src-close': 'X',
+      'skill-search-clear': 'X', 'btn-theme': 'Sun', 'btn-theme-top': 'Sun'
     };
     for (var id in at) {
       var el = $(id);
@@ -2740,15 +3368,15 @@
   }
 
   function wireButtons() {
-    $('btn-theme').onclick = function () {
+    var toggleThemeFn = function () {
       var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       var root = document.documentElement;
-      // A theme change touches every surface at once; the class makes the
-      // whole page cross-fade instead of snapping while text fades.
       root.classList.add('theme-anim');
       applyTheme(next);
       setTimeout(function () { root.classList.remove('theme-anim'); }, 340);
     };
+    $('btn-theme').onclick = toggleThemeFn;
+    if ($('btn-theme-top')) $('btn-theme-top').onclick = toggleThemeFn;
     $('btn-copy-src').onclick = function () {
       var p = state.snapshot ? (state.snapshot.source || '') : '';
       if (p) copyText(p);
@@ -2802,10 +3430,92 @@
       var b = closestAttr(ev.target, $('skill-cats'), 'data-cat');
       if (!b) return;
       skillState.cat = b.getAttribute('data-cat');
+      skillState.subcat = 'all';
       var all = $('skill-cats').querySelectorAll('.cat-chip');
       for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === b ? 'true' : 'false');
+      renderSubcats();
       renderSkills();
     });
+
+    if ($('skill-subcats')) {
+      $('skill-subcats').addEventListener('click', function (ev) {
+        var b = closestAttr(ev.target, $('skill-subcats'), 'data-subcat');
+        if (!b) return;
+        skillState.subcat = b.getAttribute('data-subcat');
+        var all = $('skill-subcats').querySelectorAll('.subcat-chip');
+        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === b ? 'true' : 'false');
+        renderSkills();
+      });
+    }
+
+    if ($('skill-view-seg')) {
+      $('skill-view-seg').addEventListener('click', function (ev) {
+        var b = closestAttr(ev.target, $('skill-view-seg'), 'data-mode');
+        if (!b) return;
+        skillState.viewMode = b.getAttribute('data-mode') || 'cards';
+        try { localStorage.setItem('sb-view-mode', skillState.viewMode); } catch (e) { }
+        var btns = $('skill-view-seg').querySelectorAll('.seg-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i] === b ? 'true' : 'false');
+        renderSkills();
+      });
+    }
+
+    if ($('skill-sources')) {
+      $('skill-sources').addEventListener('click', function (ev) {
+        var b = closestAttr(ev.target, $('skill-sources'), 'data-src-id');
+        if (!b) return;
+        var nextId = b.getAttribute('data-src-id');
+        if (nextId === skillState.sourceId) return;
+        skillState.sourceId = nextId;
+        skillState.cat = 'all';
+        skillState.subcat = 'all';
+        skillState.sel = {};
+        loadSkills(false);
+        refresh();
+      });
+    }
+
+    if ($('skills-cards')) {
+      var cardsHost = $('skills-cards');
+      cardsHost.addEventListener('click', function (ev) {
+        var t = ev.target;
+        while (t && t !== cardsHost) {
+          if (t.getAttribute && t.getAttribute('data-del')) {
+            askDeleteSkill(t.getAttribute('data-del'));
+            return;
+          }
+          if (t.getAttribute && t.getAttribute('data-sync-one')) {
+            openSelectiveSync([t.getAttribute('data-sync-one')], '单个技能选择性同步');
+            return;
+          }
+          if (t.getAttribute && t.getAttribute('data-detail')) {
+            openSkillDetail(t.getAttribute('data-detail'));
+            return;
+          }
+          if (t.getAttribute && t.getAttribute('data-card-check')) {
+            selTick(t.getAttribute('data-card-check'), !!t.checked, ev);
+            return;
+          }
+          if (t.classList && t.classList.contains('sc-check')) {
+            ev.preventDefault();
+            var cb = t.querySelector('input[data-card-check]');
+            if (cb) { cb.checked = !cb.checked; selTick(cb.getAttribute('data-card-check'), cb.checked, ev); }
+            return;
+          }
+          if (t.classList && t.classList.contains('card-group-head')) {
+            var g = t.parentNode;
+            g.classList[g.classList.contains('collapsed') ? 'remove' : 'add']('collapsed');
+            t.setAttribute('aria-expanded', g.classList.contains('collapsed') ? 'false' : 'true');
+            return;
+          }
+          if (t.classList && t.classList.contains('skill-card')) {
+            openSkillDetail(t.getAttribute('data-card-name'));
+            return;
+          }
+          t = t.parentNode;
+        }
+      });
+    }
 
     $('skills-thead').addEventListener('click', function (ev) {
       var b = closestAttr(ev.target, $('skills-thead'), 'data-sort');
@@ -2916,6 +3626,11 @@
     $('sel-invert').onclick = function () { selInvertVisible(); };
     $('sel-none').onclick = function () { selClear(); };
     $('sel-delete').onclick = function () { askDeleteSkills(selNames()); };
+    if ($('sel-sync')) $('sel-sync').onclick = function () { openSelectiveSync(selNames(), '已勾选 ' + selNames().length + ' 个技能'); };
+    if ($('btn-sync-filtered')) $('btn-sync-filtered').onclick = function () {
+      var vis = visibleSkills().map(function (s) { return s.name; });
+      openSelectiveSync(vis, '当前筛选结果（' + vis.length + ' 个技能）');
+    };
 
     $('del-cancel').onclick = function () { dialogClose('del'); };
     $('del-close').onclick = function () { dialogClose('del'); };
@@ -2923,12 +3638,103 @@
     $('add-cancel').onclick = function () { dialogClose('add'); };
     $('add-close').onclick = function () { dialogClose('add'); };
     $('add-confirm').onclick = function () { if (addDone) { dialogClose('add'); return; } runAddSkill(); };
-    $('add-cancel').onclick = function () { dialogClose('add'); };
-    // Backdrop clicks close, but only when the press also started on the
-    // backdrop: a drag that begins inside the dialog and ends on the backdrop
-    // is a selection, not a request to dismiss.
-    [['del-overlay', 'del'], ['add-overlay', 'add']].forEach(function (pair) {
+
+    if ($('detail-close')) $('detail-close').onclick = function () { dialogClose('detail'); };
+    if ($('detail-cancel')) $('detail-cancel').onclick = function () { dialogClose('detail'); };
+    if ($('detail-copy-path')) $('detail-copy-path').onclick = function () {
+      var s = findSkill(detailSkillName);
+      if (s && s.path) copyText(s.path);
+    };
+    if ($('detail-sync')) $('detail-sync').onclick = function () {
+      var nm = detailSkillName;
+      dialogClose('detail');
+      if (nm) openSelectiveSync([nm], '技能详情快速同步：' + nm);
+    };
+
+    if ($('sync-sel-close')) $('sync-sel-close').onclick = function () { dialogClose('sync-sel'); };
+    if ($('sync-sel-cancel')) $('sync-sel-cancel').onclick = function () { dialogClose('sync-sel'); };
+    if ($('sync-sel-confirm')) $('sync-sel-confirm').onclick = runSelectiveSync;
+    if ($('sync-tgt-all')) $('sync-tgt-all').onclick = function () {
+      var cbs = document.querySelectorAll('.sync-tgt-cb');
+      for (var i = 0; i < cbs.length; i++) { cbs[i].checked = true; cbs[i].parentNode.classList.add('on'); }
+    };
+    if ($('sync-tgt-none')) $('sync-tgt-none').onclick = function () {
+      var cbs = document.querySelectorAll('.sync-tgt-cb');
+      for (var i = 0; i < cbs.length; i++) { cbs[i].checked = false; cbs[i].parentNode.classList.remove('on'); }
+    };
+    if ($('sync-tgt-missing')) $('sync-tgt-missing').onclick = function () {
+      var missingSet = {};
+      for (var j = 0; j < pendingSyncSkills.length; j++) {
+        var sk = findSkill(pendingSyncSkills[j]);
+        if (sk && sk.missing) for (var k = 0; k < sk.missing.length; k++) missingSet[sk.missing[k]] = true;
+      }
+      var cbs = document.querySelectorAll('.sync-tgt-cb');
+      for (var i = 0; i < cbs.length; i++) {
+        var on = !!missingSet[cbs[i].value];
+        cbs[i].checked = on;
+        cbs[i].parentNode.classList[on ? 'add' : 'remove']('on');
+      }
+    };
+    if ($('sync-sel-targets')) $('sync-sel-targets').addEventListener('change', function (ev) {
+      if (ev.target && ev.target.classList && ev.target.classList.contains('sync-tgt-cb')) {
+        ev.target.parentNode.classList[ev.target.checked ? 'add' : 'remove']('on');
+      }
+    });
+
+    var openSrcMgr = function () { renderSourceManager(); dialogOpen('src'); };
+    if ($('btn-manage-src')) $('btn-manage-src').onclick = openSrcMgr;
+    if ($('btn-open-sources')) $('btn-open-sources').onclick = openSrcMgr;
+    if ($('src-close')) $('src-close').onclick = function () { dialogClose('src'); };
+    if ($('src-cancel')) $('src-cancel').onclick = function () { dialogClose('src'); };
+    if ($('src-add-btn')) $('src-add-btn').onclick = function () {
+      var nm = ($('src-add-name').value || '').trim();
+      var pt = ($('src-add-path').value || '').trim();
+      api('/api/sources/add', { method: 'POST', json: { name: nm, path: pt } }, function (data) {
+        if (!data || !data.ok) { toast('fail', '添加源目录失败', (data && data.error) || '未知错误'); return; }
+        $('src-add-name').value = '';
+        $('src-add-path').value = '';
+        toast('ok', '已添加源目录', nm);
+        refresh();
+        if (skillsData) loadSkills(false);
+      });
+    };
+    if ($('src-mgr-list')) $('src-mgr-list').addEventListener('click', function (ev) {
+      var br = closestAttr(ev.target, $('src-mgr-list'), 'data-src-browse');
+      if (br) {
+        skillState.sourceId = br.getAttribute('data-src-browse');
+        skillState.cat = 'all';
+        skillState.subcat = 'all';
+        skillState.sel = {};
+        dialogClose('src');
+        switchView('skills');
+        loadSkills(false);
+        refresh();
+        return;
+      }
+      var df = closestAttr(ev.target, $('src-mgr-list'), 'data-src-default');
+      if (df) {
+        api('/api/sources/switch', { method: 'POST', json: { id: df.getAttribute('data-src-default') } }, function (data) {
+          if (!data || !data.ok) { toast('fail', '切换默认源失败', (data && data.error) || '未知错误'); return; }
+          skillState.sourceId = data.active.id;
+          toast('ok', '默认源已切换', data.active.name);
+          refresh();
+          loadSkills(false);
+        });
+        return;
+      }
+      var rm = closestAttr(ev.target, $('src-mgr-list'), 'data-src-remove');
+      if (rm) {
+        api('/api/sources/remove', { method: 'POST', json: { id: rm.getAttribute('data-src-remove') } }, function (data) {
+          if (!data || !data.ok) { toast('fail', '移除源目录失败', (data && data.error) || '未知错误'); return; }
+          toast('ok', '已移除源目录', '');
+          refresh();
+        });
+      }
+    });
+
+    [['del-overlay', 'del'], ['add-overlay', 'add'], ['detail-overlay', 'detail'], ['sync-sel-overlay', 'sync-sel'], ['src-overlay', 'src']].forEach(function (pair) {
       var ov = $(pair[0]);
+      if (!ov) return;
       ov.addEventListener('mousedown', function (ev) { ov._fromBackdrop = (ev.target === ov); });
       ov.addEventListener('click', function (ev) {
         if (ev.target === ov && ov._fromBackdrop) dialogClose(pair[1]);
@@ -3007,6 +3813,16 @@
 
   /* ================================================================== boot */
   function boot() {
+    try {
+      var savedMode = localStorage.getItem('sb-view-mode');
+      if (savedMode === 'cards' || savedMode === 'table') skillState.viewMode = savedMode;
+    } catch (e) { }
+    if ($('skill-view-seg')) {
+      var segBtns = $('skill-view-seg').querySelectorAll('.seg-btn');
+      for (var bi = 0; bi < segBtns.length; bi++) {
+        segBtns[bi].setAttribute('aria-pressed', segBtns[bi].getAttribute('data-mode') === skillState.viewMode ? 'true' : 'false');
+      }
+    }
     paintStaticIcons();
     wireButtons();
     var h = (location.hash || '').slice(1);
